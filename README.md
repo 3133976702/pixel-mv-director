@@ -1,45 +1,79 @@
-# pixel-mv-director · 像素MV导演
+# pixel-mv-director
 
-像素风歌词 MV 的导演流程技能：**先当导演补死叙事，再渲染。**
+## English
 
-一句话：差版是「70 个好看场景拼起来」，好版是「一个故事用 70 镜讲完，UI 和音效都在讲故事」。预算先花在导演稿和四组验证镜上，渲染是最便宜的一步。
+A directing workflow for pixel-art lyric videos. Use it to turn a song into a written director’s cut, test risky shots, and review revisions. You choose the production tools. The package includes no renderer, music, or generation credits.
 
-源自《夏天的风》像素 MV 实作复盘（70 镜、pixelcore 光影、GPU 真跑截图自审），以及闭眼写代码模型多轮翻车的教训。纯文本技能，不运行代码；渲染引擎建议配合 pixelcore 类像素光影技能使用。
+### Universal edition
 
-## 适合 / 不适合
+This edition is designed for use across projects.
 
-- 适合：整首/半首像素歌词 MV、像素游戏存档叙事、给本地 agent（Codex 等）打包派活、验收像素成片。
-- 不适合：手绘水彩 MV、单张像素图、真人/生视频。
+- The workflow and templates are in English. This overview is bilingual.
+- No specific agent or renderer is required.
+- Bracketed placeholders let you supply your own inputs.
+- A fictional worked example illustrates the decisions.
 
-## 六条铁律
+### Files
 
-1. **先导演后画师**：先交逐镜表补死叙事连续性，再渲染。一次写几千行闭眼出片 = 场景对、逻辑错。
-2. **真跑真看**：能在 GPU 上真跑引擎、截图自审的 agent，优先于闭眼写代码的模型；改完先出前后对比，确认再整片渲染。
-3. **参考真拆**：说拆过必须真抽帧看过；只学手法，不抄构图/原句/造型。
-4. **高潮撤 UI**：核心母题兑现那一刻所有提示安静，比加特效催泪。
-5. **动作少而大**：一镜一个可读动作；手脚细动作只会乱。
-6. **音画真同步**：歌词按真实唱点对齐，字头偏差 < 0.3 秒；不用底部旁白条/进度读条。
+- `SKILL.md` — Six-step workflow, production rules, review gates, and acceptance criteria.
+- `references/storyboard-template.md` — Project settings, shot table, shot cards, cue log, continuity locks, and four validation groups.
+- `references/prompt-templates.md` — Full-production, storyboard/review, and batched-revision briefs.
+- `references/example-case.md` — Fictional night-train example with an eight-shot plan, sample shot cards, and a timing calculation.
+- `README.md` — This bilingual overview.
 
-## 流程
+### Quick start
 
-任务包喂料 → 导演修订稿（逐镜表）→ 四组验证镜 → 渲染与自审 → 批量改版（只出前后对比）→ 交付四件套（成片 + 对比 + 分镜手册 + 导演稿）。
+If your agent supports local skills, place the `pixel-mv-director` folder in its documented skill directory. Keep `SKILL.md` and `references/` together. Otherwise, provide `SKILL.md` and the relevant templates as text. All paths below are relative to the folder containing `SKILL.md`.
 
-细节见 [SKILL.md](SKILL.md)：画面规范（光影/人物/转场/歌词拼贴）、UI 叙事纪律、音效反推、验收清单。
+For a shot list, open `references/storyboard-template.md`. For a brief, choose A (production), B (planning or review), or C (batch revisions) in `references/prompt-templates.md`. The example is optional.
 
-## 仓库结构
+Start a provisional plan with a concept, duration, lyrics if available, and output format. For review, supply the material to inspect. For production, add authorized audio, timing, assets, and a rendering route. Follow the six steps as applicable.
 
-```
-SKILL.md                        # 技能正文：铁律、六步流程、规范、验收清单
-references/
-  派活提示词模板.md              # 本地agent版 / 外部模型版 / 批量改版版，可直接粘贴改
-  分镜表模板.md                  # 导演修订稿格式：头部四件 + 逐镜表 + 四组验证镜
-  夏天的风案例.md                # 实作复盘：两条路线对比、关键手法、教训清单
-```
+1. **Assemble and analyze the inputs:** Confirm rights and format. Inspect available audio, lyric timing, and reference evidence, then record any access limits.
+2. **Build and approve the director’s cut:** Lock story beats, every shot’s purpose and camera, continuity, color, UI quotas, sound cues, lyric placement, and transitions.
+3. **Validate four risk groups:** Test motif payoff, absence/presence or an equivalent matched risk, a prop-contact or transfer risk, and accessory/ending continuity. These are plans until actually rendered and checked.
+4. **Render and self-review:** After validation, render a review pass, extract frames, inspect motion, and log observed defects by shot and timecode.
+5. **Revise in batches:** Fix shared defect classes together while preserving approved story and timing; provide matched before/after evidence for changed shots.
+6. **Complete QC and deliver:** Sweep the full film. Provide the requested, supported deliverables and note unresolved issues, attribution, and any unavailable items.
 
-## 使用
+### Rights
 
-把本目录放进你的 agent 技能目录（或直接把 `SKILL.md` 与 `references/` 喂给模型），做像素 MV 时点名调用。派活时配合 `references/派活提示词模板.md`，分镜用 `references/分镜表模板.md`。
+You are responsible for rights to audio, lyrics, fonts, references, and production assets. Study references for technique only. Identify AI-generated contributions accurately and follow applicable disclosure rules. This package supplies no music, rendering engine, stock assets, or generation credits.
 
-## License
+---
 
-MIT
+## 中文
+
+`pixel-mv-director` 是一套以导演决策为先的像素风歌词音乐视频工作流。它帮助 AI 智能体分析输入、完成导演剪辑表、验证高风险镜头、管理分批修改，并通过你选择的渲染路线整理交付。它不是渲染器，也不包含音乐或生成额度。
+
+### 通用版特点
+
+- 使用英文编写，并附中英双语说明。
+- 不绑定品牌、智能体或渲染器。
+- 使用方括号占位符，不依赖私有路径或素材。
+- 使用完全虚构的案例，而非真实歌曲或真实制作记录。
+
+### 文件
+
+- `SKILL.md`：六步工作流、制作规则、审核节点与验收标准。
+- `references/storyboard-template.md`：项目规格、镜头表、镜头卡、同步记录、连续性要求和四组验证清单。
+- `references/prompt-templates.md`：完整制作、仅分镜／评审、分批修改三类提示词。
+- `references/example-case.md`：虚构夜车案例，演示各决策如何组合。
+- `README.md`：本双语概览。
+
+### 快速开始
+
+若智能体支持本地技能，按其安装说明放置 `pixel-mv-director` 文件夹，保持 `SKILL.md` 与 `references/` 同级。也可直接提供技能正文和所需模板。分镜表使用 `references/storyboard-template.md`，完整制作、分镜或审片、批量修改分别选用 `references/prompt-templates.md` 的 A、B、C。示例可按需阅读。
+
+拟稿可先提供概念、时长、已有歌词和输出规格。审片需提供可检查的素材，制作需补齐已授权的音频、时间信息、素材和渲染路线。按任务需要执行以下步骤。
+
+1. **整理并分析输入：**确认授权与格式；检查可用音频、歌词时间和参考证据，并记录工具访问限制。
+2. **制定并审批导演剪辑表：**锁定故事节拍、每镜目的与机位、连续性、色彩、UI 配额、声音点、歌词位置和转场。
+3. **验证四组风险：**测试母题回收、留白／人物出现或替代匹配风险、道具接触／传递风险，以及配件与结尾连续性。实际渲染并检查前，这些只能算计划。
+4. **渲染并自审：**验证通过后渲染审片版，抽帧、看动作并按镜号和时间记录已观察到的问题。
+5. **批量修改：**合并同类问题，保留已批准的故事和时间；为实际修改的镜头提供同时间、同景框的前后证据。
+6. **终审和交付：**排查全片，只交付本次请求且渲染路线支持的内容，并注明未解决问题、制作归属和无法提供的项目。
+
+### 权利说明
+
+音频、歌词、字体、参考图和制作素材的使用权限由你负责。参考资料仅用于分析技法。如实说明 AI 生成的部分，并遵守适用的标注要求。本包不提供音乐、渲染引擎、素材库或生成额度。

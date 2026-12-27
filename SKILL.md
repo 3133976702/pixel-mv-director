@@ -1,68 +1,171 @@
 ---
 name: pixel-mv-director
-description: 像素风歌词MV导演流程——先当导演补死叙事再渲染。Use when 做像素MV/像素歌词视频/游戏UI叙事MV，或给本地 agent / 外部模型派像素视频活、验收像素成片时。源自《夏天的风》像素MV实作（70镜、pixelcore、GPU真跑自审）与闭眼写代码版教训。纯文本技能，不运行代码；渲染引擎用pixelcore技能。
+description: >-
+  Plan, direct, or review pixel-art music videos (pixel MVs), pixel lyric
+  videos, and game UI narrative MVs. Use for storyboards, shot lists,
+  directing briefs, director's cuts, draft critiques, acceptance checks,
+  audiovisual sync, continuity reviews, and batch revisions of pixel videos.
+  Supports planning, review, and tool-assisted production. Excludes standalone
+  still images, generic video editing, and renderer installation.
 ---
 
-# 像素MV导演（pixel-mv-director）
+# Pixel MV Director
 
-一句话：**v8是「70个好看场景拼起来」，好版是「一个故事用70镜讲完，UI和音效都在讲故事」。** 预算先花在导演稿和四组验证镜上，渲染是最便宜的一步。
+**Direct one story across every shot.** Give UI and sound a narrative purpose. Here, the **director’s cut** is the written, shot-by-shot plan. Approve it and test the highest-risk shots before rendering the full video.
 
-## 何时用 / 不用
-- 用：整首/半首像素歌词MV、像素游戏存档叙事、给外部agent（Codex等）打包派活、验收像素成片。
-- 不用：手绘水彩MV（用painted-animation）、单张像素图/场景（用pixelcore）、真人/生视频。
+## When to Use / When Not to Use
 
-## 铁律（违反必翻车，均为实测教训）
-1. **先导演后画师**：先交逐镜表补死叙事连续性，再渲染。一次写几千行闭眼出片=场景对逻辑错（汽水瓶长脸上、手不在琴键、人物悬浮）。
-2. **真跑真看**：能在GPU上真跑引擎截图自审的agent优先于闭眼写代码的模型；改完出前后对比，点头再整片渲染。整片重跑最贵。
-3. **参考真拆**：说拆过必须真抽帧看过；只学手法不抄构图/原句/造型。拆解先给用户看再派活。
-4. **高潮撤UI**：核心母题兑现那一刻所有提示安静，比加特效催泪。
-5. **动作少而大**：一镜一个可读动作；手脚细动作只会乱。犹豫用悬着的手/光标停顿演，不用表情。
-6. **音画真同步**：歌词按Whisper真实唱点，字头偏差<0.3秒；不用底部旁白条/进度读条。
+**Use this workflow when**
+- A song needs a pixel-art narrative, lyric collage, or retro-game visual language.
+- An existing draft has attractive frames but weak continuity, sync, or emotional escalation.
+- A team needs an executable shot plan before choosing a rendering route.
 
-## 流程（六步）
-### 1. 任务包喂料（一次给全）
-分镜草案、歌词时间轴（Whisper逐词）、画风拆解、参考片拆解、混音音轨、参考帧、验收标准。提示词点名技能强制调用（如pixelcore）。外部agent不共享记忆，文件就是记忆。
-### 2. 导演修订稿（先审这份，再渲染）
-逐镜表每镜写死：镜号/入出点/景别/唯一动作/歌词位置/UI/声音命中/出镜转场。叙事补漏四查：
-- 核心母题：一个道具贯穿全片（如大头贴第三格），高潮兑现。
-- 同一场景讲两次：第二次换视角多给一个信息，重复段不简单重复。
-- 空位叙事：空座/空位先空着停1.4秒，最后同机位坐满。
-- 道具链：每个道具至少出现两次、第二次兑现；连续性写死（相纸一对同版、配饰侧别、车辆特征）。
-- 时间锚：一天内日照计时或日期递增二选一，不混；地标锚点2-3个全片方位一致。
-### 3. 四组验证镜（动工前先做最难的）
-①母题同机位前后叠看 ②空位/对照镜 ③拾取物逐帧消失 ④配饰侧别/耳塞位置/结尾时序。截图自审过关再铺全片。
-### 4. 渲染与自审
-基准320×180最近邻放大4倍1280×720；人物10fps换姿、机位30fps、整数像素。分层：天空山/远景/人物路面/近景遮挡。抽帧拼图逐项对分镜自审，不达标不先给用户看、不先打分夸自己。
-### 5. 批量改版（省钱关键）
-小瑕疵一次列全同类毛病批量改，只出改动镜头前后对比图/短片，用户点头再渲染整片；不一个个改、不整片重跑。小修可降思考档，大活拉满。
-### 6. 交付四件套
-成片 + 改版前后对比 + 分镜手册（内嵌抽帧混音可离线逐镜看）+ 导演稿MD。下次改版不用重新拆。文案话题与内容对应、诚实标注AI；封面备3:4与4:3两版。
+**Choose another workflow when**
+- The request is only a still image, generic video edit, or renderer installation.
+- The request requires unauthorized use of audio or assets.
 
-## 画面规范速查
-- **光影**：先定光源落点再画亮部，禁止整屏均匀亮；色温整段轮换（每段一套，拼图一眼分段）；湿路只在水洼遮罩反射。pixelcore：keyLight定方向、窗光soft 0.3–0.5、bakeOcclusion查接地防悬浮、检查序light→normal→occlusion→prelut→final；扫描线只加背景，小字眼睛保持清楚。
-- **人物**：常景高约30格头约13格，近景另画大图不硬放大；识别色锁死（服装/配饰/手绳），远景剪影可辨；配饰侧别翻转镜头也不换边。风有次序：旗角先动、裙摆发梢后动差2帧；风线只在变形/引路/相认时出现。
-- **转场**：遮挡转场（下一背景藏遮挡物后，落脚点高度不变脚步不断）；形状匹配（涟漪→太阳、圆盘→车轮）；歌词字钉画面跨遮挡；淡入淡出基本不用，硬切只用信息揭晓点；画幅收窄/打开本身是转场。
-- **歌词拼贴**：主字高15–18格、关键词贴纸22–26格（320×180基准），深描边1格；每句只突出一词换色放大；放天空/店招/纸边负空间不压头，两角UI区预留；字先读完再做动作。
+## Non-Negotiable Rules
 
-## UI叙事纪律（最值得抄）
-- **先动作后确认**：道具手边发亮→脱手沿实际路径飞→角标才出现数量。
-- 两角常驻克制：左上时间/日期，右上只量一个数值（如两人距离860→0m），未揭晓显示「—」，画面先揭晓数值后确认。
-- **限量**：队伍提示全片≤2次、教程≤2、背包1、存档1。稀缺才有分量。
-- 特写/内景/高潮收起数值；无选择框无读条无底栏（除非叙事必需且限1次）。
-- 结尾存档是动作不是贴图：场景亲眼缩小落入存档格→四角亮→勾→关机收线。
+1. **Director before painter.** Lock story beats, shot purposes, continuity, and sound cues before polishing sprites.
+2. **Inspect the validation previews before scaling production.** Extract frames, inspect motion, and revise. A successful render still needs visual review.
+3. **Study references from actual frames.** Record transferable techniques with timecodes and evidence—timing, layering, palette, occlusion, and shot scale. Separate observation from interpretation. Never copy lyrics, dialogue, names, compositions, character designs, or distinctive assets.
+4. **Stage a small number of large, readable actions.** Give each shot one primary action or a deliberate hold. Keep secondary movement subordinate.
+5. **Budget and withdraw UI.** Give every interface element a story cause and an approved quota. Remove non-diegetic UI at the emotional payoff.
+6. **Require true audiovisual sync.** Keep each line entrance and highlighted word within **0.3 seconds** of its own vocal cue. Log any approved creative offset separately from passes. Never add a bottom caption bar or progress bar as a substitute for designed typography.
+7. **Never present unreviewed output as finished.** Label previews, tests, and unresolved defects accurately.
 
-## 音效反推
-先波形互相关分析混音，定位重复音效（金币/拾取）毫秒级命中表，画面对音效：拾取物命中帧消失、前帧存在、后帧只剩碎光。留1-2处空白不补音效（空座停顿/抢照片）；短提示音触发一次动作；保留原混音长度不裁尾音；场景音（雨/海浪/风）听得见但不违和，交付前完整听一遍查刺耳滴滴/双声。
+**Choose the execution mode first.** Planning only: deliver a provisional brief or director’s cut and identify missing evidence. Review only: inspect supplied material and report timestamped defects where observable. Production: confirm rights, rendering access, inspection capabilities, and review milestones before execution. Never report a render, measurement, or inspection that did not occur.
 
-## 验收清单（交付前逐项查）
-- [ ] 光影强于上一版、细节不降（抽帧拼图对比）
-- [ ] 道具不遮五官、不悬浮、配饰不漂移不换边、拾取物命中帧消失
-- [ ] 每镜唯一动作可读，人物与道具身体关系成立（手握/坐凳/耳塞贴耳）
-- [ ] 音画同步<0.3秒，歌词拼贴清晰，无底部条无读条
-- [ ] UI先动作后确认、各元素未超限量、高潮已撤UI
-- [ ] 转场落脚点不断、色温分段可辨、重复段已重设计
-- [ ] 音效听得见无刺耳，完整听过全片
-- [ ] 说看过参考=真抽帧；派谁做的/烧多少如实报
+## Inputs Checklist
 
-## 派活提示词模板
-见 references/派活提示词模板.md（本地agent版/外部模型版/批量改版版）。分镜表格式见 references/分镜表模板.md。案例复盘见 references/夏天的风案例.md。
+- [ ] Audio file and confirmation that its use is authorized.
+- [ ] Lyrics or LRC; identify uncertain words and versioning differences.
+- [ ] Word-level timing from an optional speech-to-text/alignment tool, manually corrected against the audio.
+- [ ] Reference videos/images, with permission status and intended technique notes.
+- [ ] Aspect ratio, duration, resolution, frame rate, target platform specifications, and safe areas.
+- [ ] Deliverable format, cover/poster ratios, and review deadline.
+- [ ] Desired emotional arc, required motifs, and prohibited content.
+
+Use the checklist for the requested mode. References are optional. If timing is missing, draft a provisional cut and mark unmeasured cues pending. For draft review, request the preview or frames, the approved plan if available, and any audio needed to assess sync.
+
+## Six-Step Workflow
+
+### 1. Assemble the Task Package
+
+Write a one-sentence story promise, the emotional turn, and the intended closing emotion. Package audio, lyrics, timing, references, specifications, rights status, and open questions. Define shot IDs and a change log so reviews refer to evidence rather than vague impressions. When references are supplied, note specific timecodes and the visible or audible evidence for each technique. If playback or frame access is unavailable, report that limit instead of claiming a review.
+
+### 2. Build the Director’s Cut
+
+Use `references/storyboard-template.md` to record **timecode, lyric and sound cues, story purpose, primary action or hold, shot size and framing, layers and occlusion, motif or prop state, lyric placement and highlighted word, UI, exit transition, and continuity lock**.
+
+Apply these narrative checks:
+
+- Introduce the **core motif prop early** and pay it off at the climax.
+- Revisit one location to reveal new information. Change the angle for a reveal or keep it locked when the point is to compare states.
+- Where absence matters, establish a missing person, object, or action, hold it, and revisit the same framing to make the change unmistakable.
+- Every story prop appears at least twice; its second appearance changes meaning or completes an action.
+- Lock accessory side, vehicle markings, paired objects, wardrobe, and screen direction.
+- Use **one time-anchor system**, two or three recurring landmark anchors, distinguishable color-temperature sections, and fixed character identity colors.
+
+Before rendering, apply Visual Specification, Game-UI Storytelling Discipline, and Sound-First Sync below. Lock the canvas, palette, typography, cue map, continuity rules, and validation plan. Obtain approval of the director’s cut before committing to production.
+
+### 3. Validate Four High-Risk Decisions First
+
+Plan four validation groups in the cut and render them only after approval. Each group may need several matched shots. Name a comparable risk for any missing story element. Define pass and failure conditions, supply stills, and add motion with audio for timing and contact checks. Mark unrendered groups as planned.
+
+| Test | What must be proven |
+|---|---|
+| V1 — Motif payoff | Compare before and after with matched framing and scale. For a deliberate change, explain why and name what stays fixed. The changed meaning must read without UI. |
+| V2 — Absence/presence or matched continuity | Match camera, scale, anchors, and contact across the hold and return. For stories without absence, test an equally risky continuity change. |
+| V3 — Contact or transfer | Step through grip, travel, and source removal on the pickup hit frame. Without a pickup, test a handoff, contact, or state change against its cue. |
+| V4 — Identity and ending timing | Verify accessory side or another identity marker. The last action and any sound response must fit before the tail ends. |
+
+If a group fails, revise and retest it. Obtain approval for all four groups before the review pass.
+
+### 4. Render and Self-Review
+
+Render a review pass, extract frames around every cue, and make contact sheets. Compare each shot against the shot list; inspect motion at normal speed and critical actions frame by frame. Record defects by shot ID and timecode before calling the pass reviewable.
+
+### 5. Batch Revisions
+
+Collect all small defects, group shared causes, and fix them in one pass. Show before/after evidence for **changed shots only**. Avoid unrelated polish. Run a full re-render only after the revised shots and approach are approved.
+
+### 6. Final QC and Deliver
+
+For a production request, include the reviewed final video, evidence for changed shots, the shot handbook or storyboard, and the approved director’s cut. Add cover/poster artwork and other requested exports only in supported, approved ratios and formats. For a planning/review-only request, label proposed tests and recommendations as unrendered. State known limitations, actual inspection coverage, AI attribution where applicable, and any requested item that is unavailable.
+
+## Visual Specification
+
+- **Resolution:** A useful 16:9 base is **320×180**, enlarged by nearest-neighbor with integer scaling; adapt the base canvas for vertical delivery. Keep coordinates, sprite dimensions, and camera stops on integer pixels.
+- **Motion:** Character poses may update at a lower, deliberate rate while camera and output run at the delivery frame rate. Test this separation for sliding feet and uneven pans.
+- **Depth:** Build sky/landmarks, far background, characters/ground, then near occluders. Use occluders for reveals and parallax, not to conceal continuity errors.
+- **Lighting:** Place the light source first. Avoid uniform brightness; preserve shadow and highlight detail. Wet-ground reflections belong **only inside puddle masks**. Add contact shadows wherever feet, props, or furniture meet surfaces.
+- **Characters:** Prioritize readable silhouettes and locked identity colors. Redraw close-ups rather than upscaling distant sprites. Never flip accessory sides. Sequence wind through hair, cloth, and plants with related, delayed phases—not random jitter.
+- **Hand contact:** Mark the grip point on the prop and the palm. Show the approach, finger closure, and supported travel. Keep the far fingers behind the prop and the near fingers in front. Check that the grip stays fixed through any turn and that the source is empty once the prop lifts.
+- **Transitions:** Prefer occlusion transitions with continuous foot placement, or match shapes between shots. Keep lyric text pinned across an occlusion when it is the viewer’s anchor. Avoid crossfades; reserve hard cuts for information reveals. An aspect-ratio change can itself mark a narrative transition.
+- **Lyric typography:** Treat words as collage, not subtitles. Highlight one word per line, place text in negative space, never cover faces, and reserve UI corners. Allow enough reading time without anticipating the vocal by more than the sync tolerance.
+
+## Game-UI Storytelling Discipline
+
+Use **action first, confirmation second**: a prop glows in the hand, travels along a real path, and only then does a counter appear.
+
+Hard caps per video: party/roster **2**, tutorial **2**, inventory **1**, save **1**. Zero is valid for every category. Budget dialogue, messages, and notifications separately in the director’s cut. Count each new message or reappearance once, including a changed reaction icon. A continuous hold counts once. Do not add unapproved categories or exceed approved budgets.
+
+Use at most one modal panel and two persistent corner readouts at once (time/date plus one measured value or observable state). Show a dash for an unknown value. Reveal the action or visible story event first, then confirm only new information. Hide readouts in close-ups, intimate interiors, and at the payoff. Avoid choice boxes, progress bars, and bottom bars. Lyric typography has its own timing and cannot be used to disguise interface text.
+
+If a save screen is used, it must follow a **performed action**: the character reaches the device or completes the gesture, sound responds, and the screen confirms it. Never paste it on as a sticker.
+
+## Sound-First Sync
+
+Inspect the waveform and listen around candidate hits. A nearby peak alone cannot identify the sound. Record confirmed cues in milliseconds. Place contacts on the nearest output frame and log the signed offset (visual time minus audio time). Footsteps land on contact. A pickup leaves its source on the hit frame and stays visible in the hand. Preserve the original mix length and tail; do not stretch audio to rescue a cut.
+
+Preserve intentional silences. Keep ambience audible without masking vocals. Before delivery, listen to the complete mix for harsh beeps, clipped transients, doubled voices, accidental repeats, and an abruptly truncated ending. If audio cannot be played in the available tools, report that limitation and do not claim to have listened.
+
+## Technique-Only Reference Study
+
+Identify the decision behind a reference and test it with original staging.
+
+- Let a transition grow from a moving prop, foreground edge, shadow, doorway, or camera move. Record the last visible contact, the frame of maximum coverage, and the first clear frame. Keep screen direction and grounding continuous. For an iris or split view, lock the focal point or shared baseline across both states.
+- Treat game UI as brief story information with a visible cause. Keep modal panels and corner data sparse, in predictable safe areas, and away from faces and the emotional payoff. Count message bubbles and notifications as UI; planned lyric typography remains its own timed layer.
+- Alternate establishing, medium, and detail shots according to what the audience needs to understand. Hold the action long enough to read; do not cut merely because the beat is regular.
+- Translate a lyric into a change the viewer can see. When a vocal phrase returns, keep a recognizable cue and change the scale, outcome, or setting. Let one highlighted word carry the accent without obscuring the action.
+- Change temperature with the light source. In a split view, change one side while keeping a shared landmark or ground line steady. Preserve character identity colors on both sides.
+- Use a clear change in pose or silhouette for the main action. Let a small expression or icon carry a quieter reaction. During a hold, move only layers motivated by wind, travel, or camera motion.
+- Revisit a motif in a controlled composition after its meaning changes. A matched view should help the audience notice the change.
+
+Record the observed technique, its reference timecode or still ID, and the original version to test in the storyboard. Do not transcribe, reproduce, or package reference frames, dialogue, lyrics, names, exact compositions, or distinctive assets.
+
+## Rendering Routes
+
+| Route | Best fit |
+|---|---|
+| HTML Canvas | Small 2D scenes, deterministic sprite compositing, quick browser previews. |
+| WebGL | Shader lighting, masks, particles, and heavier real-time compositing. |
+| Remotion | Code-driven timelines, frame-accurate sequencing, and repeatable exports. |
+| Unity | Interactive scene logic, cameras, animation tools, and complex 2D/3D staging. |
+| Godot | Lightweight node-based scenes, 2D animation, and controllable exports. |
+| Custom code rendering | Full control over deterministic frames, palettes, and unusual pipelines. |
+| Pixel-lighting engine such as pixelcore | Specialized pixel lighting and effects; obtained separately and **not included**. |
+
+Respect any required route. Otherwise, choose a compatible route once the validation plan is clear. Planning alone can leave the route open. This skill includes no engine, music, or generation credits.
+
+## Rights and Honesty
+
+The buyer must secure permission to use the music, lyrics, and other assets. Keep timecoded technique notes for reference studies. Identify AI-generated contributions honestly and follow applicable disclosure rules. Describe each contributor’s role and the tools used.
+
+## Acceptance Checklist
+
+- [ ] Lighting preserves silhouette readability, intended focal hierarchy, shadow detail, and continuity between matched shots.
+- [ ] Props never cover faces; nothing floats; accessories neither drift nor flip; pickups leave their source on the hit frame without duplication.
+- [ ] Each shot has one readable action or deliberate hold. Grips stay fixed, seated figures have weight, and accessories follow the body.
+- [ ] Line entrances and highlighted words are within 0.3 seconds of their cues. Report exceptions separately. Text is legible without a bottom bar or progress meter.
+- [ ] UI quotas are respected with no unapproved extra UI categories; climax UI is withdrawn.
+- [ ] Transitions preserve foot placement; color sections are distinguishable; repeated sections are redesigned rather than reused unchanged.
+- [ ] Sound effects are audible, the tail is intact, and a full listen is complete.
+- [ ] Reference-study claims cite inspected evidence; production attribution and AI disclosures are complete where required.
+
+## References
+
+- `references/storyboard-template.md` — Load when building the director’s cut, continuity locks, or shot handbook.
+- `references/prompt-templates.md` — Use A for production, B for planning or draft review, and C for batch revisions. For a shot table alone, use the storyboard template directly.
+- `references/example-case.md` — Load when a concrete example is needed to calibrate motif payoff, UI restraint, or review depth.
