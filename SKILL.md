@@ -7,17 +7,29 @@ description: >-
   audiovisual sync, continuity reviews, and batch revisions of pixel videos.
   Includes frame-by-frame character acting, sprite exposure sheets, prop
   contact checks and frame-accurate shot timelines for pixel MVs, including
-  optional Remotion sequencing. Provides local checks for shot coverage,
-  duplicate actors, grip drift and timed highlights.
+  optional Remotion sequencing. Use for pixel character and environment art
+  direction, pre-production style selection, project sample approval, Japanese
+  fighting-game sprites and camera checks. Includes local checks for shot
+  coverage, duplicate actors, grip drift and timed highlights.
   Supports planning, review, and tool-assisted production. Excludes standalone
   still images, generic video editing, and renderer installation.
 ---
 
 # Pixel MV Director
 
-Universal edition · v1.2
+Universal edition · v1.3
 
 **Direct one story across every shot.** Give UI and sound a narrative purpose. Here, the **director’s cut** is the written, shot-by-shot plan. Review it under the chosen approval policy and test the highest-risk shots before rendering the full video.
+
+## Start here — visual choice and user review
+
+On **new MV production or a visual redesign**, read `references/art-direction.md` first. Keep two separate user decisions in the conversation, including in Autonomous and Economy. Only inspect the brief, references and available tools before the first decision.
+
+1. **Ask, then wait.** In the user’s language show all six numbered options in chat and display or link `references/style-board.png` where possible. Offer 1 Arcade Pixel, 2 Oriental HD-2D, 3 Cinematic HD-2D, 4 Hybrid Pixel, 5 Japanese Fighter Pixel and 6 Custom Mix. Explain one visible difference per option. Recommend one with a reason. For compact, hand-drawn fighting-game sprites, point to 5 and keep the scenery separate. Suggest editable defaults for aspect, palette and light, acting and lyric/UI treatment. Accept a number or a combination such as “5 + 2” for characters and scenery. Confirm stated preferences. Stop until the user chooses. A default or silence selects nothing.
+2. **Make samples, show them, then wait again.** After selection, produce four original stills for this project by default. A shows the lead or subject, B the empty location, C a composed action and D a contrasting mood or difficult shot with proposed typography. Use the intended aspect and rendering path. Display labeled images or accessible image links together. Ask for approval of this set or specific changes and end the turn. If rendering is unavailable, report what is missing and keep this step open. Prompts and the built-in style illustrations cannot stand in for project images.
+3. **Resume only on explicit user approval of the displayed revision.** Revise affected samples first and present the complete updated set again. Save the choice, revision, image IDs, approved features and user decision in the project notes. Reopen affected samples if the look changes materially. Only then begin the full cut, motion validation, batch generation and render. Still approval covers appearance only.
+
+A clear choice submitted from the selector or an earlier menu for this project completes the first decision. Restate it and make only the requested samples. A reference image on its own is a preference. Continue a previously approved look without restarting the menu. For a plan-only task, mark visual decisions provisional. For critique or a local correction that preserves the look, go straight to the requested work. Never expand a review into production.
 
 ## When to Use / When Not to Use
 
@@ -32,7 +44,7 @@ Universal edition · v1.2
 
 ## Non-Negotiable Rules
 
-1. **Director before painter.** Lock story beats, shot purposes, continuity, and sound cues before polishing sprites.
+1. **Director before painter.** Lock story beats, shot purposes, continuity, and sound cues before polishing production sprites. The opening stills are limited look development.
 2. **Inspect the validation previews before scaling production.** Extract frames, inspect motion, and revise. A successful render still needs visual review.
 3. **Study references from actual frames.** Record transferable techniques with timecodes and evidence—timing, layering, palette, occlusion, and shot scale. Separate observation from interpretation. Never copy lyrics, dialogue, names, compositions, character designs, or distinctive assets.
 4. **Stage a small number of large, readable actions.** Give each shot one primary action or a deliberate hold. Keep secondary movement subordinate.
@@ -45,10 +57,10 @@ Universal edition · v1.2
 ### Production modes and approval
 
 - **Interactive** is the default for production. Obtain the user's approval of the written cut, the four validation groups together, and any revised shots before a full re-render.
-- **Autonomous** applies when the user delegates creative decisions and routine review, as in “handle it end to end and self-review.” Log a decision, evidence and reviewer at each of those same checkpoints. Proceed on a documented self-review within that delegation. Never label it user approval. A request for high quality alone does not delegate approval.
-- **Economy** adds a cost constraint to either policy. With no delegation, keep Interactive approval. Start with the smallest useful motion preview at the real frame rate, test the riskiest actions first, reuse clean layers and re-render only affected ranges. Retain all four tests, final resolution and the full delivery review.
+- **Autonomous** applies after the user approves the visual samples and the user delegates creative decisions and routine review, as in “handle it end to end and self-review.” Log a decision, evidence and reviewer at each of those same checkpoints. Proceed on a documented self-review within that delegation. Never label it user approval. A request for high quality alone does not delegate approval.
+- **Economy** adds a cost constraint to either policy. With no delegation, keep Interactive approval. Start with the smallest useful motion preview at the real frame rate, test the riskiest actions first, reuse clean layers and re-render only affected ranges. Keep the three art checks and all four narrative tests, final resolution and the full delivery review. Reduce the number of variants and share previews. If a visible problem remains at the spending limit, deliver a labeled work in progress with the unresolved shots.
 
-Use the chosen policy wherever this workflow calls for creative approval. Honor explicit user checkpoints. Continue independent work if evidence is missing, label the affected check pending and pause only the dependent step. Delegation grants no new rights, spending, publication or external delivery permissions. If a fix fails again, diagnose the cause before retrying. Respect the agreed budget and report any unresolved limit.
+The policy governs the cut, validation and revision checkpoints after sample approval. The opening choices always belong to the user. Honor explicit user checkpoints. Continue independent work if evidence is missing, label the affected check pending and pause only the dependent step. Delegation grants no new rights, spending, publication or external delivery permissions. If a fix fails again, diagnose the cause before retrying. Respect the agreed budget and report any unresolved limit.
 
 ## Inputs Checklist
 
@@ -61,19 +73,24 @@ Use the chosen policy wherever this workflow calls for creative approval. Honor 
 - [ ] For character actions, collect any approved master, supplied cels or clip, intended display size, grip and support constraints.
 - [ ] For frame scheduling, record the exact delivery rate, mix start offset, existing shot boundaries and any locked cue frames.
 - [ ] Desired emotional arc, required motifs, and prohibited content.
+- [ ] Visual targets for the cast, scenery and lighting separately. Note whether each supplied image shows a finished scene, a character on a test background, or one effect.
 - [ ] For production, record the approval policy, any Economy constraints, and available time or render budget.
 
-Use the checklist for the requested mode. References are optional. If timing is missing, draft a provisional cut and mark unmeasured cues pending. For draft review, request the preview or frames, the approved plan if available, and any audio needed to assess sync.
+Use the checklist for the requested mode. References are optional. If timing is missing, mark unmeasured cues pending. A provisional cut is appropriate for planning or after visual approval. For draft review, request the preview or frames, the approved plan if available, and any audio needed to assess sync.
 
 ## Six-Step Workflow
 
 ### 1. Assemble the Task Package
+
+For a new visual production, bring forward the approved sample set and any constraints from the opening exchange. Before that approval, keep work limited to intake and the requested visual tests.
 
 Write a one-sentence story promise, the emotional turn, and the intended closing emotion. Package audio, lyrics, timing, references, specifications, rights status, and open questions. Define shot IDs and a change log so reviews refer to evidence rather than vague impressions. When references are supplied, note specific timecodes and the visible or audible evidence for each technique. If playback or frame access is unavailable, report that limit instead of claiming a review.
 
 ### 2. Build the Director’s Cut
 
 Use `references/storyboard-template.md` to record **timecode, lyric and sound cues, story purpose, primary action or hold, shot size and framing, layers and occlusion, motif or prop state, lyric placement and highlighted word, UI, exit transition, and continuity lock**.
+
+Carry the approved choices from `references/art-direction.md` into `references/scene-template.md` for location design, returns and camera targets. Reuse approved images for relevant still comparisons. They do not establish motion or timing.
 
 Apply these narrative checks:
 
@@ -95,6 +112,14 @@ Before rendering, apply Visual Specification, Game-UI Storytelling Discipline, a
 
 Plan four validation groups in the cut and render them only after the cut clears its checkpoint. Each group may need several matched shots. Name a comparable risk for any missing story element. Define pass and failure conditions, supply stills, and add motion with audio for timing and contact checks. Mark unrendered groups as planned.
 
+**Three art checks before scaling up.** Record each result and the actual preview range on the scene sheet. Map them to the four groups below. No extra user approval rounds are needed.
+
+1. **Cast.** Inspect the lead at the intended size, in relevant views and in motion. Check face, hair, fingers, costume accents, weight and a demanding pose against the master. A construction rig needs a finished silhouette and interior drawing. Reject placeholder limbs, missing facial features or collapsed grips.
+2. **Environment.** Hide cast, lyrics, UI and optional glow. Review a day or key-light setup, a contrasting night or alternate setup and the hardest environment when present. Check the focal route, organic variation, depth and light source. Reject obvious stamps, a wall of equally sharp texture or a landmark crossing the hero’s head. Scenes can share a location. Do not introduce an unrelated time of day just to fill the form.
+3. **Composite.** Inspect a representative **5–10 second** excerpt at delivery speed with sound, shorter if the source is shorter. Include movement across the ground or a contact, a demanding light change or occlusion, and the planned camera behavior where applicable. Compare stills at entry, midpoint, exit and contact ±1. Confirm that the intended motion actually occurs, including relative movement of depth planes.
+
+Mark an absent element N/A with a reason and test a comparable risk. Unseen output stays planned or unverified. A visible failure blocks scaling that design until repaired. Recheck every affected group after a change. A cost limit, an engine’s early export or a timing pass cannot waive these checks.
+
 | Test | What must be proven |
 |---|---|
 | V1 — Motif payoff | Compare before and after with matched framing and scale. For a deliberate change, explain why and name what stays fixed. The changed meaning must read without UI. |
@@ -104,7 +129,7 @@ Plan four validation groups in the cut and render them only after the cut clears
 
 Use the same four groups for frame review. Compare the motif before and after the change in V1, check matched landmarks and support in V2, step through contact and prop ownership at hit − 1, hit and hit + 1 in V3, and verify identity, exit pose and tail in V4. Include the neighboring shot if the hit sits on a cut.
 
-For V2 and V3, sample expected and observed actor IDs, draw order and prop owners per view. Include both sides of a cut and the full support change. Compare a motion trace if available. Verify the result in the composited frames.
+For V2 and V3, sample expected and observed actor IDs, draw order and prop owners per view. Include both sides of a cut and the full support change. Compare a motion trace if available. Verify the result in the composited frames. Lock expected states before capture. Log observations separately with the actual revision, frame, view, method and evidence reference. Never derive observations from the plan. A provenance label cannot prove someone watched a shot.
 
 If a group fails, revise and retest it. Record all four results with the evidence examined. Once all four pass, apply the chosen approval policy before the review pass.
 
@@ -116,7 +141,7 @@ When motion or sync is in scope, inspect the cel strip at 1× and the composited
 
 Watch the key sequence once muted, with optional lyric and UI layers hidden where possible. Describe what changed and whose decision caused it. If only the caption explains the turn, restage the gesture, reveal or reaction. Restore audio and text to confirm timing. Inspect each split view separately for duplicate people, prop copies and effects leaking through masks.
 
-Run `python scripts/check_all.py review.json` when a primary shot list is available, or select the individual checks in `references/quality-checks.md`. Use `scripts/contact_sheet.py` for exact frame strips. Separate measured results, review flags and missing evidence. The scripts cannot certify acting, clipping, rights or the finished film.
+Use `references/quality-checks.md` for the local commands and manual alternatives. With a full manifest and independently recorded observations, run `python scripts/check_all.py review.json --observations observations.json`. Add `--video export.mp4` to measure planned camera probes. For a draft, run only supported checks. Use `scripts/contact_sheet.py` for exact frame strips. Separate measured results, review flags and missing evidence. The scripts cannot certify acting, clipping, rights or the finished film.
 
 ### 5. Batch Revisions
 
@@ -130,7 +155,7 @@ Keep clean picture, text and UI separable where practical. Use the revision tabl
 
 For a production request, include the reviewed final video, evidence for changed shots, the shot handbook or storyboard, and the approved director’s cut. Add cover/poster artwork and other requested exports only in supported, approved ratios and formats. For a planning/review-only request, label proposed tests and recommendations as unrendered. State known limitations, actual inspection coverage, AI attribution where applicable, and any requested item that is unavailable.
 
-For character or timing work, include the relevant exposure sheets and frame schedule with the storyboard. Distinguish proposed cels, supplied assets and frames actually produced. Retain the approved master and source-to-cel mapping for later corrections. If checks were run, give the tested ranges, unresolved items and evidence source. Distinguish arithmetic on planned timings from observations of an export.
+For character or timing work, include the relevant exposure sheets and frame schedule with the storyboard. Distinguish proposed cels, supplied assets and frames actually produced. Retain the approved master and source-to-cel mapping for later corrections. If checks were run, give the tested ranges, unresolved items and evidence source. Distinguish arithmetic on planned timings from observations of an export. State the visual mode and actual art-check results, including open engine warnings and their visible impact. When the chosen tools cannot achieve the locked look, give the best reviewed proof and explain the gap.
 
 ## Frame-by-Frame Character Acting
 
@@ -156,10 +181,10 @@ Use `references/timeline-template.md` when a shot, lyric, action, UI event or tr
 - **Motion:** Character poses may update at a lower, deliberate rate while camera and output run at the delivery frame rate. Test this separation for sliding feet and uneven pans.
 - **Depth:** Build sky/landmarks, far background, characters/ground, then near occluders. Use occluders for reveals and parallax, not to conceal continuity errors.
 - **Lighting:** Place the light source first. Avoid uniform brightness; preserve shadow and highlight detail. Wet-ground reflections belong **only inside puddle masks**. Add contact shadows wherever feet, props, or furniture meet surfaces.
-- **Characters:** Prioritize readable silhouettes and locked identity colors. Redraw close-ups rather than upscaling distant sprites. Never flip accessory sides. Sequence wind through hair, cloth, and plants with related, delayed phases—not random jitter.
+- **Characters:** Prioritize readable silhouettes and locked identity colors. Redraw close-ups rather than upscaling distant sprites. Never flip accessory sides. Sequence wind through hair, cloth, and plants with related, delayed phases—not random jitter. For detailed side-view figures, design the face, hands, joints and costume folds at 1×. Use separate close-up art where needed. Match the sprite and ground perspective before lighting.
 - **Hand contact:** Mark the grip point on the prop and the palm. Show the approach, finger closure, and supported travel. Keep the far fingers behind the prop and the near fingers in front. Check that the grip stays fixed through any turn and that the source is empty once the prop lifts.
 - **Transitions:** Prefer occlusion transitions with continuous foot placement, or match shapes between shots. Keep lyric text pinned across an occlusion when it is the viewer’s anchor. Avoid crossfades; reserve hard cuts for information reveals. An aspect-ratio change can itself mark a narrative transition.
-- **Lyric typography:** Treat words as collage, not subtitles. Highlight one word per line, place text in negative space, never cover faces, and reserve UI corners. Allow enough reading time without anticipating the vocal by more than the sync tolerance.
+- **Lyric typography:** For work with lyrics on screen, design the words as a collage. Respect a text-free brief. Highlight one word per line, place text in negative space, never cover faces, and reserve UI corners. Allow enough reading time without anticipating the vocal by more than the sync tolerance.
 
 ## Game-UI Storytelling Discipline
 
@@ -205,7 +230,7 @@ Record the observed technique, its reference timecode or still ID, and the origi
 | Custom code rendering | Full control over deterministic frames, palettes, and unusual pipelines. |
 | Pixel-lighting engine such as pixelcore | Specialized pixel lighting and effects; obtained separately and **not included**. |
 
-Respect any required route. Otherwise, choose a compatible route once the validation plan is clear. Planning alone can leave the route open. This skill includes no engine, music, or generation credits.
+Respect any required route. For a new production, identify a compatible route for the samples, then confirm it against the validation plan. If samples use a different tool, disclose the difference and match them in the chosen renderer before scaling up. Planning alone can leave the route open. This skill includes no engine, music, or generation credits.
 
 ## Rights and Honesty
 
@@ -213,6 +238,9 @@ The buyer must secure permission to use the music, lyrics, and other assets. Kee
 
 ## Acceptance Checklist
 
+- [ ] For a new look, the user selected the direction and explicitly approved the displayed project samples. Their revision matches this production.
+- [ ] Cast, environment and composite tests have evidence at the final display scale. Artistic failures stay open regardless of technical scores.
+- [ ] Expected states and observed states come from separate steps. Confirm camera movement against landmarks in decoded frames. Explain deliberate locks or blocked checks.
 - [ ] Lighting preserves silhouette readability, intended focal hierarchy, shadow detail, and continuity between matched shots.
 - [ ] Props never cover faces; nothing floats; accessories neither drift nor flip; pickups leave their source on the hit frame without duplication.
 - [ ] Each shot has one readable action or deliberate hold. Grips stay fixed, seated figures have weight, and accessories follow the body.
@@ -227,9 +255,11 @@ The buyer must secure permission to use the music, lyrics, and other assets. Kee
 
 ## References
 
+- `references/art-direction.md` — First exchange, style choices, four project stills and revision handling. Show the six studies in `references/style-board.png` where available. The optional offline `references/style-picker.html` illustrates choices and prepares a reply. Show the options directly in chat even when the viewer is available.
+- `references/scene-template.md` — Use for environment construction, three art reviews, multi-plane movement and camera evidence.
 - `references/storyboard-template.md` — Load when building the director’s cut, continuity locks, or shot handbook.
 - `references/prompt-templates.md` — Use A for production, B for planning or draft review, and C for batch revisions. For a shot table alone, use the storyboard template directly.
 - `references/character-frame-template.md` — Load for character masters, per-cel holds, gait, grips, transfers and frame review.
 - `references/timeline-template.md` — Load for frame budgets, cue placement, exposure playback, transitions and optional Remotion integration.
 - `references/example-case.md` — Load when a concrete example is needed to calibrate motif payoff, UI restraint, or review depth.
-- `references/quality-checks.md` — Use for local scripts, manual equivalents, results and evidence limits. Start with `references/qc-example.json` for a synthetic dry run.
+- `references/quality-checks.md` — Local and manual checks, limits, paired examples in `references/qc-example.json` and `references/qc-observations.json`, and an optional `references/camera-example.json` for the video probe.

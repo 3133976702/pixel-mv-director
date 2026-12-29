@@ -9,6 +9,13 @@ Choose A for production, B for planning or review, or C for batch revisions. Rep
 ```text
 You are the executing agent for a pixel-art lyric video. You may render, inspect your output, and revise it. Do not claim to have inspected a frame or preview that you have not actually inspected.
 
+START WITH TWO USER DECISIONS
+For new work or a visual redesign, follow references/art-direction.md before Phase 1. Respond in my language. Show six numbered choices with a visual distinction for each. Offer 1 Arcade Pixel, 2 Oriental HD-2D, 3 Cinematic HD-2D, 4 Hybrid Pixel, 5 Japanese Fighter Pixel and 6 Custom Mix. Show references/style-board.png where supported. Let me combine a character, a setting and a lighting choice, for example 5 + 2 + 3. Keep test grids out of finished scenes. Recommend one and suggest editable settings for aspect, color, acting and lyric/UI treatment. Wait for my selection. Do not treat the suggested default as my reply.
+
+After I choose, make four actual project stills by default. Show A lead, B location without actors, C an integrated action and D a second mood with the proposed typography. Label the set with a revision, present the images or viewable links and ask for approval or changes. Stop for my reply. If I request changes, revise the affected stills and show the set again. Do not proceed on prompts, generic examples, partial approval or your own approval. If no sample can be rendered or displayed, describe the limitation and keep this stage pending.
+
+Only after I approve the displayed revision may you proceed to the full director’s cut and tests. Autonomous and Economy keep these two user decisions. Continue directly when resuming the same approved revision.
+
 PROJECT
 [PROJECT_TITLE]
 
@@ -29,7 +36,7 @@ TASK PACKAGE
 - Review policy and delegated decisions: [INTERACTIVE BY DEFAULT OR AUTONOMOUS IF DELEGATED]
 - Economy option and limits: [ON OR OFF, AVAILABLE BUDGET, TIME OR UNKNOWN]
 
-Interactive means I review the written cut, V1–V4 as a set, and changed shots before a full re-render. In Autonomous mode I delegate routine creative review within the agreed scope. Record what you inspected, the decision and who made it. Continue after each successful self-review unless I retained that checkpoint. Never infer rights, new spending or permission to publish or send files. Economy can accompany either policy. Use short previews at delivery speed, preserve the final specifications and run all four tests.
+After the samples are approved, Interactive means I review the written cut, V1–V4 as a set, and changed shots before a full re-render. In Autonomous mode I delegate routine creative review within the agreed scope. Record what you inspected, the decision and who made it. Continue after each successful self-review unless I retained that checkpoint. Never infer rights, new spending or permission to publish or send files. Economy can accompany either policy. Use short previews at delivery speed, preserve the final specifications and run all four tests.
 
 If an input is missing, distinguish a blocking question from a non-blocking assumption. Do not replace the supplied music or fetch unapproved assets.
 
@@ -40,6 +47,7 @@ Analyze references for transferable techniques: shot scale, negative space, moti
 
 PHASE 2 — BUILD AND APPROVE THE DIRECTOR’S CUT
 Complete references/storyboard-template.md before full production. Lock:
+- Approved sample revision and its visual decisions. Complete references/scene-template.md with depth planes, landmark motion, supports and masks.
 - Core motif, first appearance, payoff, and UI withdrawal at the climax.
 - One location revisited for new information, with a new angle for a reveal or matched framing for a comparison.
 - An absence/presence setup and its matched camera when the story uses one; otherwise name an equivalent matched continuity/contact test and its pass condition.
@@ -98,14 +106,14 @@ Once the cut clears the chosen review checkpoint, render these groups.
 - V3: inspect contact or transfer frame by frame against the measured sound hit. Check the grip, finger overlap, travel, and source removal for a pickup. If the story has no pickup, use the approved equivalent prop-interaction risk.
 - V4: identity and ending timing. Check accessory side or another marker. The last action and any sound response must finish before the tail ends.
 
-Provide matched stills and motion previews for contact and transitions. Include audio for timing checks. Check faces, contacts, accessories, paired objects, pickups, markings, pixel grid, UI causality, and continuity. Revise these shots before full production.
+Provide matched stills and motion previews for contact and transitions. Include audio for timing checks. Check faces, contacts, accessories, paired objects, pickups, markings, pixel grid, UI causality, and continuity. Revise these shots before full production. Include the cast, environment and composite reviews from references/scene-template.md. Test the hardest action in a 5–10 second excerpt with sound or use a shorter source in full. A failed art check blocks further production of the affected look.
 
 For contact, request the hit frame and both neighbors within the film. Compare a registered cel strip with the composited motion at delivery speed. Check the loop seam and the first frame after a cut when applicable. Play the whole approach, contact, supported travel and release or handoff. Record results and apply the review policy to V1–V4 before continuing.
 
 PHASE 4 — RENDER A REVIEW PASS AND SELF-REVIEW
 After the cut and all four validation groups clear the chosen review checkpoints, render the review pass. Extract frames around each cue and build contact sheets. Compare each shot with its shot card, inspect the sequence at normal speed, and check critical contacts and transitions frame by frame. Record defects by shot ID and timecode. Do not call a pass reviewable until the evidence is available and inspected.
 
-Watch the story turn once with sound off and explanatory layers hidden if possible. Describe the visible choice and consequence. Restore the layers and sound. Check each panel for repeated actors, leaking effects and text jumps. Use references/quality-checks.md for optional local checks or their manual equivalents. Do not infer visual quality or a listening pass from metadata.
+Watch the story turn once with sound off and explanatory layers hidden if possible. Describe the visible choice and consequence. Restore the layers and sound. Check each panel for repeated actors, leaking effects and text jumps. Use references/quality-checks.md for optional local checks or their manual equivalents. Do not infer visual quality or a listening pass from metadata. Measure actual landmark movement across cuts and within moving shots. Record observations in a separate file with revision, frame, source and method. Never create seen states from expected states.
 
 PHASE 5 — REVISE IN BATCHES
 For each review round:
@@ -143,7 +151,7 @@ Identify AI-generated contributions honestly and follow applicable disclosure ru
 ```text
 Act as a director and reviewer for a pixel-art lyric video. You are not being asked to render the film.
 
-For a plan-only task, use Phase 1 to inventory and qualify the inputs and Phase 2 to draft the director’s cut. Define proposed Phase 3 validation groups and leave them marked planned, not passed. For review only, skip story design and shot planning unless the user asks for them. Use the shared rules below and go directly to CRITIQUE THE DRAFT. Inspect only the supplied material. A written plan supports a plan critique, stills support visual checks, and motion or audio claims require the corresponding media. Report missing evidence.
+For a plan-only task, use Phase 1 to inventory and qualify the inputs and Phase 2 to draft the director’s cut. Define proposed Phase 3 validation groups and leave them marked planned, not passed. For review only, skip story design and shot planning unless the user asks for them. Use the shared rules below and go directly to CRITIQUE THE DRAFT. Inspect only the supplied material. A written plan supports a plan critique, stills support visual checks, and motion or audio claims require the corresponding media. Report missing evidence. Keep unseen visual trials pending. For a critique, compare the actual art to any approved samples. Report the limits of the evidence and whether any declared camera movement appears in the supplied video.
 
 INPUTS
 - Song scenario or creative brief: [SCENARIO]
@@ -229,7 +237,7 @@ If no defects are visible, state what you checked and what remains unverified. D
 ```text
 Revise the existing pixel-art lyric video in one batched pass.
 
-Use [INTERACTIVE OR EXPLICITLY DELEGATED AUTONOMOUS REVIEW] with [ECONOMY ON OR OFF, BUDGET]. Keep any user-reserved checkpoints. For delegated review, inspect and record changed shots yourself before any authorized full rebuild.
+Use [INTERACTIVE OR EXPLICITLY DELEGATED AUTONOMOUS REVIEW] with [ECONOMY ON OR OFF, BUDGET]. Keep any user-reserved checkpoints. For delegated review, inspect and record changed shots yourself before any authorized full rebuild. Retain the approved visual set for a local fix. A requested redesign needs the style selection and sample review in references/art-direction.md before further production.
 
 APPROVED MATERIAL THAT MUST NOT BE REDESIGNED
 - Director’s cut: [APPROVED_DIRECTORS_CUT]

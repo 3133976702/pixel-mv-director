@@ -197,13 +197,17 @@ export function Film({Draw, Wipe, Lyric, Soundtrack}) {
 
 Read the global clock at composition level. Inside a nested Sequence, the local clock already includes parent offsets. Avoid subtracting the shot start twice. Drive transitions from frame values, with strictly increasing interpolation keys and clamped endpoints. Use a step for a one-frame change. Snap moving pixel layers to integer coordinates. Keep CSS timers, wall-clock state and random pose selection out of the render. In another renderer, use the same ranges and frame lookup with its own compositor.
 
+### Camera playback test
+
+Read camera motion from the same absolute frame schedule as the actors. Define its center, start and end projection and easing. Use distinct plane responses for a lateral track when depth should change. Keep matched supports on the same projection. Render sufficient margins. Pick stationary landmarks on `references/scene-template.md`, measure them from the decoded delivery at the same three or more frames and review a full-speed excerpt. Confirm the actor's eye line, text anchor and ground contact through the move. See `references/quality-checks.md` for optional landmark matching.
+
 ## 6. Verification and revisions
 
 Check the primary track, every shot’s first and last frame, event ±1 within the film, all loop seams, transition coverage and the final audio tail. Scrub in both directions, then play at delivery speed. Include a matched frame strip and motion with audio for timing claims. Log failed checks by shot, action, global frame and expected state. If a boundary changes, recompute dependent local offsets, held poses, overlays and following cuts from their absolute targets. Recheck affected neighbors and return evidence for changed shots only. Keep uninspected tracks pending.
 
 ## 7. Economy and revision planning
 
-Set the review policy and any spending or time limit before work. For a costly scene, use a short animatic or a reduced-resolution proxy covering preparation, payoff and both sides of the cut. Preserve the delivery clock, motion phases, aspect ratio and audio offset. Test a native-grid crop for contact or thin type. Proxy approval covers only what was visible. Inspect final lighting, edge detail and text again at delivery size.
+Economy preserves user choice and explicit approval of the actual sample set. After approval, use that look as the target for the three art checks. Set the review policy and any spending or time limit before work. For a costly scene, use a short animatic or a reduced-resolution proxy covering preparation, payoff and both sides of the cut. Preserve the delivery clock, motion phases, aspect ratio and audio offset. Test a native-grid crop for contact or thin type. Proxy approval covers only what was visible. Inspect final lighting, edge detail and text again at delivery size.
 
 | Change | Reuse when valid | Rebuild and inspect |
 |---|---|---|

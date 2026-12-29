@@ -7,6 +7,7 @@ Use this sheet for one character, view and action at a time. A **cel** is one di
 | Field | Decision |
 |---|---|
 | Shot / character / master revision | [SHOT] / [CHARACTER] / [APPROVED MASTER ID OR PENDING] |
+| Approved visual set | [LOOK, REVISION, A AND C OR EQUIVALENT, VIEW-SPECIFIC LOCKS] |
 | Source and rights | [SUPPLIED DRAWINGS, AUTHORIZED CLIP, OR OTHER APPROVED SOURCE] / [STATUS] |
 | View and identity | [FACING, SILHOUETTE, HEAD-TO-BODY RATIO, PALETTE, LIGHT, ANATOMICAL MARKERS] |
 | Logical canvas | [W × H AT 1×] / [REST HEIGHT] / [FIXED ROOT X,Y] / [GROUND Y] |
@@ -23,6 +24,12 @@ Use this sheet for one character, view and action at a time. A **cel** is one di
 Read the master at the actual display size. Use a single approved character design, with separately registered views and close-ups as needed. A scale change for an insert must be deliberate. Attach the same approved visual reference to each new action when the production tool supports reference input. Specify the exact pose change and what must stay fixed. Return to the approved master for each correction so small deviations do not accumulate.
 
 For an existing clip, select one clear take per action and record its source indices or presentation times. For supplied sheets, record the cell order, margins and gutters, then check for spills before slicing. Preserve a raw copy. Keep the chosen cel order independent of atlas packing. An image showing a grid of poses still needs a timing pass.
+
+### Cast art review
+
+For **5 Japanese Fighter Pixel** or a mix using its characters, record the neutral height in heads, the hair and eye shapes, separate near and far hand silhouettes, the loaded knee and planted heel and toe. Redraw the hands for anticipation, contact and recovery. Compare the active pose with effects hidden, then inspect it in the actual location. See `references/art-direction.md` for the style recipe.
+
+For a detailed side-view lead, compare a face crop, the full figure at the final scale, and a composite against the approved sample. Compare the profile with front and three-quarter views where needed. Show an idle and an action with different lines of force. Check hair silhouette, eye direction, jaw, hand shape and fold compression at a bent elbow. A limb guide or a single rigid drawing is a blocking aid. Refine the final pixel clusters around the joints and check the moving silhouette against the actual scenery. Return to the sample review if a solution changes the approved look.
 
 ### Reusable action brief
 

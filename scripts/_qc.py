@@ -60,9 +60,13 @@ def rows(data, key, *, required=False):
 
 
 class Report:
-    def __init__(self):
+    def __init__(self, observations=None, video=None):
         self.counts = {}
         self.details = []
+        self.observations = observations
+        self.video = video
+        self.camera_decoded = False
+        self.synthetic = False
 
     def log(self, group, status, item, reason, **values):
         self.counts.setdefault(group, Counter())[status] += 1
@@ -81,11 +85,16 @@ class Report:
             code = 3
         else:
             code = 0
+        scope = "supplied metadata only"
+        if self.camera_decoded:
+            scope = "selected video landmarks and supplied metadata"
+        if self.synthetic:
+            scope = "SYNTHETIC EXAMPLE / " + scope
         if as_json:
-            print(json.dumps(dict(scope="supplied metadata only", counts=self.counts,
+            print(json.dumps(dict(scope=scope, counts=self.counts,
                                   details=self.details, exit_code=code), indent=2))
         else:
-            print("Metadata only. Inspect the actual frames, motion and audio separately.")
+            print(scope + ". Visual review and listening are still required.")
             for group, counts in self.counts.items():
                 print(group, " ".join(f"{key}={n}" for key, n in counts.items()))
             for d in self.details:
@@ -94,12 +103,16 @@ class Report:
         return code
 
 
-def run(*checks):
+def run(*checks, allow_observations=False, allow_video=False):
     parser = argparse.ArgumentParser(description="Check a local pixel MV review manifest.")
     parser.add_argument("manifest", type=Path)
     parser.add_argument("--fps", help="Fill in missing fps, e.g. 24 or 30000/1001")
     parser.add_argument("--total-frames", type=int, help="Fill in missing total_frames")
     parser.add_argument("--json", action="store_true", help="Print all comparisons and offsets")
+    if allow_observations:
+        parser.add_argument("--observations", type=Path, help="Separate frame or draw-log observations")
+    if allow_video:
+        parser.add_argument("--video", type=Path, help="Local constant-rate export for camera probes")
     args = parser.parse_args()
     try:
         data = json.loads(args.manifest.read_text(encoding="utf-8-sig"), object_pairs_hook=unique_keys)
@@ -110,7 +123,14 @@ def run(*checks):
             require(fps == read_rate(args.fps), "Conflicting fps values")
         if args.total_frames is not None:
             require(total == args.total_frames, "Conflicting total frame counts")
-        report = Report()
+        observed = None
+        source = getattr(args, "observations", None)
+        if source is not None:
+            require(not source.samefile(args.manifest), "Supply a separate observations file")
+            observed = json.loads(source.read_text(encoding="utf-8-sig"), object_pairs_hook=unique_keys)
+            require(isinstance(observed, dict), "Expected an observations object")
+        report = Report(observed, getattr(args, "video", None))
+        report.synthetic = data.get("synthetic") is True or (observed or {}).get("synthetic") is True
         for check in checks:
             check(data, fps, total, report)
         return report.finish(args.json)

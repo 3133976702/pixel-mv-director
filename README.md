@@ -1,4 +1,4 @@
-# pixel-mv-director · v1.2
+# pixel-mv-director · v1.3
 
 ## English
 
@@ -13,6 +13,14 @@ This edition is designed for use across projects.
 - Bracketed placeholders let you supply your own inputs.
 - A fictional worked example illustrates the decisions.
 
+### Start a new visual project
+
+**Choose first. Approve the stills second.** The agent opens with a numbered menu for Arcade Pixel, Oriental HD-2D, Cinematic HD-2D, Hybrid Pixel, Japanese Fighter Pixel or Custom Mix. Reply with a number and any changes to format, light, acting or type. For a visual comparison, open [the offline selector](references/style-picker.html) or [the comparison image](references/style-board.png). Copy your selection back to the chat. No project data is uploaded by the selector.
+
+Try **5** for compact hand-drawn sprites with strong silhouettes and expressive hands. Reply **5 + 2 + 3** for those characters in a layered East Asian setting with cinematic lighting. The optional character study grid stays out of the finished scene.
+
+After the choice, the agent makes four project-specific stills by default. Review A the lead, B the setting, C the interaction and D a second mood with type. Ask for changes by letter. Approve the displayed revision to start the full cut. Autonomous and Economy keep these two user decisions. Image creation needs a capable host or your own tools. A plan-only or critique request can proceed on its own terms.
+
 ### Files
 
 - `SKILL.md` — Six-step workflow, production rules, review gates, and acceptance criteria.
@@ -22,7 +30,9 @@ This edition is designed for use across projects.
 - `references/timeline-template.md` — Master shot schedule, event placement, JavaScript frame lookup and optional Remotion JSX.
 - `references/example-case.md` — Fictional night-train example with an eight-shot plan, sample shot cards, and a timing calculation.
 - `references/quality-checks.md` and `references/qc-example.json` — Optional local checks, a synthetic test and a manual alternative.
-- `scripts/` — Timeline, continuity, motion and sync comparisons, a combined runner and a frame-sheet tool.
+- `references/art-direction.md` and `references/scene-template.md` — Style options, opening sample review, environment design, three art checks and camera planning.
+- `references/qc-observations.json` and `references/camera-example.json` — Synthetic evidence format and a sample camera plan.
+- `scripts/` — Four metadata checks, combined runner, video landmark measurements, contact sheets and a four-image review board.
 - `LISTING.md` — Marketplace scope, requirements, FAQ, and pricing copy.
 - `README.md` — This bilingual overview.
 
@@ -43,13 +53,13 @@ Start a provisional plan with a concept, duration, lyrics if available, and outp
 
 ### Choose the review policy
 
-Use **Interactive** to approve each checkpoint. With **Autonomous** you can explicitly delegate routine creative review. The agent records evidence for the cut, V1–V4 and revisions. Add **Economy** to either for small motion previews and selective rebuilds. Specify any budget limit. None of these settings grants permission to spend, publish or send files.
+After you approve the visual samples, use **Interactive** to approve each checkpoint. With **Autonomous** you can explicitly delegate routine creative review. The agent records evidence for the cut, V1–V4 and revisions. Add **Economy** to either for small motion previews and selective rebuilds. Specify any budget limit. None of these settings grants permission to spend, publish or send files.
 
-> Direct this pixel MV through delivery. I delegate creative review of the cut, validation groups and revision batches. Use Economy, preserve the approved master format, and report unresolved checks. Keep the work local.
+> Start by showing me the visual options. After I choose, show me the project stills and wait for approval. Direct this pixel MV through delivery. I delegate creative review of the cut, validation groups and revision batches. Use Economy, preserve the approved master format, and report unresolved checks. Keep the work local.
 
 ### Optional checks
 
-From the skill folder, run `python scripts/check_all.py references/qc-example.json` with Python 3.9+ to try the synthetic flower example. The four metadata checks use the standard library. Only PNG sheet extraction needs Pillow and FFmpeg 5.1+. For a manual review or instructions on supplying independent observations, open `references/quality-checks.md`. Report export, line, timed word and action sync separately. No script judges acting or replaces watching and listening.
+Run `python scripts/check_all.py references/qc-example.json --observations references/qc-observations.json` from the skill folder with Python 3.9+. The four metadata tools use the standard library. Additional optional tools use Pillow 9.1+ to assemble a sample board, Pillow and FFmpeg 5.1+ for contact sheets, or NumPy 1.20+ with FFmpeg and FFprobe for video landmark measurements. See `references/quality-checks.md` for manual checks and reporting limits.
 
 ### Character motion and timing
 
@@ -74,6 +84,14 @@ You are responsible for rights to audio, lyrics, fonts, references, and producti
 - 使用方括号占位符，不依赖私有路径或素材。
 - 使用完全虚构的案例，而非真实歌曲或真实制作记录。
 
+### 开工前先选画风，再审样图
+
+智能体会先列出 **1 街机像素、2 东方 HD-2D、3 电影感 HD-2D、4 混合像素、5 日式格斗像素、6 自定义混搭**，等你选择。可以直接回复编号，也能指定画幅、色调、人物表演、歌词和界面。打开[离线选择页](references/style-picker.html#zh)或[六张画风示意图](references/style-board.png)即可看图比较。选择页只生成回复文字，请复制到对话里。
+
+想要发束分明、手势清晰、屈膝有重心的小比例逐帧人物，直接选 **5**。回复 **5 + 2 + 3** 就是日式格斗像素人物、东方层次场景和电影感光影。格纸仅用于人物试镜，正片可以拍安静的告别，也可以拍强动作。
+
+选好后，智能体默认会按本次项目制作 A 主角、B 空场景、C 互动、D 氛围与排版四张样图。可以按字母点改。你明确认可当前整组样图后，才开始完整分镜和后续制作。自主和省额度模式也保留这两次确认。制作样图需要能生成或渲染画面的工具。如果只需要文字策划、现有素材审片或不改画风的小修，可以直接进行。
+
 ### 文件
 
 - `SKILL.md`：六步工作流、制作规则、审核节点与验收标准。
@@ -83,7 +101,9 @@ You are responsible for rights to audio, lyrics, fonts, references, and producti
 - `references/timeline-template.md` 提供全片帧表、事件定位、JavaScript 帧查询和可选的 Remotion JSX 接线示例。
 - `references/example-case.md`：虚构夜车案例，演示各决策如何组合。
 - `references/quality-checks.md` 和 `references/qc-example.json` 提供检查说明、模拟数据和手动替代流程。
-- `scripts/` 包含时间轴、连续性、动作、音画同步检查、统一运行入口及抽帧拼图工具。
+- `references/art-direction.md` 与 `references/scene-template.md` 包含画风选择、样图审核、场景设计和三项美术检查。
+- `references/qc-observations.json` 与 `references/camera-example.json` 提供独立观察记录和运镜计划示例。
+- `scripts/` 包含四种数据检查、统一运行入口、成片地标比对、抽帧和四张样图拼版工具。
 - `LISTING.md`：市场页范围、需求、常见问题与定价文案。
 - `README.md`：本双语概览。
 
@@ -102,13 +122,13 @@ You are responsible for rights to audio, lyrics, fonts, references, and producti
 
 ### 选择审核方式
 
-默认使用 **Interactive**，由你确认导演稿、四组验证镜和需要整片重渲前的修改。明确授权后可用 **Autonomous**，让智能体按同一标准自审并记录依据。两者都能叠加 **Economy**，先做小范围动态预演，再针对受影响的图层和镜头修改。可写明额度上限。以上选项都不会自动授权付费、发布或外发文件。
+样图通过后，默认使用 **Interactive**，由你确认导演稿、四组验证镜和需要整片重渲前的修改。明确授权后可用 **Autonomous**，让智能体按同一标准自审并记录依据。两者都能叠加 **Economy**，先做小范围动态预演，再针对受影响的图层和镜头修改。可写明额度上限。以上选项都不会自动授权付费、发布或外发文件。
 
-> 请全程导演这支像素 MV，导演稿、四组验证镜和常规修订由你自审。启用 Economy，保留约定的成片规格，记录未通过和未验证的项目。只在本地完成。
+> 先让我选画风，再做四张本次项目的样图，等我明确确认后再开工。请全程导演这支像素 MV，导演稿、四组验证镜和常规修订由你自审。启用 Economy，保留约定的成片规格，记录未通过和未验证的项目。只在本地完成。
 
 ### 可选检查
 
-在技能目录中用 Python 3.9 或更新版本运行 `python scripts/check_all.py references/qc-example.json`，即可试跑拿花示例。四项数据检查只依赖标准库。抽帧拼图另需 Pillow 和 FFmpeg 5.1 或更新版本。数据格式与手动流程见 `references/quality-checks.md`。分别核验导出音轨、整句入点、关键词高亮和动作卡点。表演和穿模仍需观看动态画面，声音也需要实际监听。
+在技能目录中用 Python 3.9 或更新版本运行 `python scripts/check_all.py references/qc-example.json --observations references/qc-observations.json`，即可试跑模拟数据。四项数据检查只依赖标准库。样图拼版需要 Pillow 9.1+，抽帧需要 Pillow 和 FFmpeg 5.1+，从视频测量地标位移需要 NumPy 1.20+、FFmpeg 和 FFprobe。手动流程和验收边界见 `references/quality-checks.md`。
 
 ### 人物逐帧与时间轴
 
@@ -119,5 +139,3 @@ You are responsible for rights to audio, lyrics, fonts, references, and producti
 ### 权利说明
 
 音频、歌词、字体、参考图和制作素材的使用权限由你负责。参考资料仅用于分析技法。如实说明 AI 生成的部分，并遵守适用的标注要求。本包不提供音乐、渲染引擎、素材库或生成额度。
-
-Using this skill to make similar pixel MVs cuts token usage by about 30% (based on the author's own tests).

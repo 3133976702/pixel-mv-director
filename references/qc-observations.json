@@ -1,0 +1,70 @@
+{
+  "revision": "flower-r1",
+  "synthetic": true,
+  "observations": [
+    {
+      "id": "S02-before",
+      "frame": 253,
+      "view": "main",
+      "seen": {
+        "actors": [
+          "A"
+        ],
+        "props": [
+          "flower"
+        ],
+        "owner.flower": "ledge"
+      },
+      "method": "frame",
+      "ref": "illustration-f253"
+    },
+    {
+      "id": "S02-lift",
+      "frame": 254,
+      "seen": {
+        "actors": [
+          "A"
+        ],
+        "props": [
+          "flower"
+        ],
+        "owner.flower": "A.right",
+        "layers": [
+          "farFinger",
+          "stem",
+          "thumb"
+        ]
+      },
+      "method": "frame",
+      "ref": "illustration-f254"
+    },
+    {
+      "id": "S02-carry",
+      "frame": 255,
+      "seen": {
+        "owner.flower": "A.right"
+      },
+      "method": "frame",
+      "ref": "illustration-f255"
+    },
+    {
+      "id": "S02-exit",
+      "frame": 287,
+      "seen": {
+        "anchor.L1": "upper-left"
+      },
+      "method": "frame",
+      "ref": "illustration-f287"
+    },
+    {
+      "id": "S03-entry",
+      "frame": 288,
+      "seen": {
+        "anchor.L1": "upper-left",
+        "owner.flower": "A.right"
+      },
+      "method": "frame",
+      "ref": "illustration-f288"
+    }
+  ]
+}

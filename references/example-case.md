@@ -2,6 +2,10 @@
 
 This is an invented 32-second excerpt from a fictional song. There is no accompanying recording, artist, or real production. All lyrics, timings, interfaces, and visual details below exist only to demonstrate the workflow.
 
+## Visual handoff example
+
+For a new production the buyer first chooses among the six options in `references/art-direction.md`. Suppose they choose Hybrid Pixel with a quiet palette. A would show the conductor and patched thumb, B the empty carriage with a legible seat number, C a supported grip on the punch and D the dawn return with sample type. If the window glow washes out the ticket in D, keep A–C and revise D. Present the set again and wait for approval. The following written example assumes that choice for planning. No images, user decisions or motion checks for this story have actually been produced.
+
 ## Premise
 
 A night-train conductor repeatedly works an empty carriage. A paper ticket, a closed route map, and an unused passenger seat suggest that the conductor is waiting for someone else to authorize the journey. The conductor reveals a hand-drawn route extension, punches the ticket, and takes the empty seat at dawn.

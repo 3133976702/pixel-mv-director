@@ -7,6 +7,10 @@ Complete and approve this document before shot-by-shot production. Use seconds f
 | Field | Locked value |
 |---|---|
 | Working title | [WORKING TITLE] |
+| Visual selection | [1 ARCADE / 2 ORIENTAL HD-2D / 3 CINEMATIC HD-2D / 4 HYBRID / 5 JAPANESE FIGHTER / 6 CUSTOM MIX, USER RESPONSE] |
+| Visual layers | [CHARACTER / SETTING / LIGHTING / CAMERA, INCLUDING OVERRIDES] |
+| Sample set | [REVISION, A–D VIEWABLE FILES, USER APPROVAL OR PENDING, LOCKED FEATURES] |
+| Environment and acting | [LOCATION CARD, HORIZON AND SUPPORT, CHARACTER VIEW, READING DISTANCE] |
 | Mode / approval status | [PLANNING, REVIEW, OR PRODUCTION] / [STATUS] |
 | Review policy / actual reviewer | [INTERACTIVE OR AUTONOMOUS WITH DELEGATION] / [USER OR SELF-REVIEW] |
 | Economy / budget | [ON OR OFF] / [CAP OR UNKNOWN] / [SMALLEST USEFUL PREVIEW] |
@@ -145,6 +149,8 @@ Complete one card per shot. A table with these same fields is also acceptable. F
 
 For a split view, count distinct actors and props per panel. Give reflections and intentional duplicates separate instance IDs. For an interior, draw exterior weather behind the frame of the window and clip it to the visible opening. Check the matte during camera moves and wipes. Record the expected state separately from actual observations at entry, contact and exit.
 
+For a named camera move, record fixed scenery details and their planned start, middle and end coordinates in `references/scene-template.md`. Mark the intended plane for each landmark. Inspect the corresponding exported frames. A still crop or a moving actor cannot verify a dolly or track.
+
 ### Character and timing attachments
 
 For a timed or animated shot, link the relevant rows below to its existing shot ID. Keep an untimed sketch provisional. Use N/A for tracks the concept omits. Share one timeline across the cut.
@@ -180,6 +186,8 @@ Use one row per line entrance, highlighted word, or contact cue. For planning, k
 11. **Watch the story turn muted.** Hide lyrics and explanatory UI when practical. Record the action and consequence you can see. Restore the intended layers and audio, check the same passage at speed and note any lost clarity.
 
 ## 5. Four validation groups
+
+For production, first confirm that the visual choice and displayed project stills have user approval. Attach the three art checks from `references/scene-template.md` to the four tests below. Reuse evidence, keep the results distinct and label any missing preview pending.
 
 Approve these four groups before full production. For each group, specify the expected result, failure condition, evidence needed, and status (planned, blocked, failed, or passed). Supply one or more matched stills and short motion previews for contact and transitions. Include audio to judge timing. Only mark a group passed after inspecting the required evidence.
 
