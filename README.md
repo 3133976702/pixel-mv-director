@@ -139,3 +139,7 @@ You are responsible for rights to audio, lyrics, fonts, references, and producti
 ### 权利说明
 
 音频、歌词、字体、参考图和制作素材的使用权限由你负责。参考资料仅用于分析技法。如实说明 AI 生成的部分，并遵守适用的标注要求。本包不提供音乐、渲染引擎、素材库或生成额度。
+
+## v1.3 — Style-first workflow
+
+Pick from six looks (Arcade Pixel, Oriental HD-2D, Cinematic HD-2D, Hybrid Pixel, Japanese Fighter Pixel, Custom Mix) with a visual style board and bilingual style picker, then approve four sample frames (character design, scenery, character-in-scene, lighting and lyric layout) before full production. Upgraded character art (4-5 head proportions, hair, eyes, fingers, grip poses, weight and foot contact), layered scenery with six-plane parallax, camera movement checks measured from real video, and three art acceptance tests. New tools: style picker, sample board generator, camera check and an all-in-one QC runner.
