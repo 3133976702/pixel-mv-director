@@ -35,6 +35,23 @@ Use zero-based frame ranges **[S,E)**. S belongs to this shot. E belongs to the 
 4. Place a measured contact at the nearest output frame. If this lands on a cut, assign it to the shot that owns that frame and verify visibility. If it lands at N, flag the missing frame and resolve the ending. Compute signed offset as 1000 × G × q / p − cue_ms. Evaluate each lyric line and highlighted word against its own vocal target within 0.3 seconds. That tolerance does not apply to physical contacts.
 5. Record active intervals for lyrics, highlights, UI and camera moves. Keep a highlight within its line. Confirm UI only after its cause, count appearances once per event, and respect the approved caps and payoff. Keep one authorized mix on the global track. Match added effects to it only when approved. Preserve silence and tail length.
 
+### Four independent sync checks
+
+For every row, record the export or cut revision, event ID, evidence, signed offset and result. Use **Pass**, **Fail**, **Unverified** (pending evidence), **N/A** (track intentionally absent) or **Approved exception** with a reason and reviewer. Keep creative exceptions visible even if the arithmetic check fails.
+
+| Check | Evidence and comparison | Decision |
+|---|---|---|
+| Export alignment | Compare the approved mix with the decoded export at identifiable points near the head, middle and tail. Record export time minus reference time | Use the agreed delivery limit. Investigate drift or a clipped tail independently. Matching durations alone prove little |
+| Line entrance | Compare the first visible line frame with its vocal onset on the same film clock | Absolute offset ≤ 300 ms. A correct line interval alone leaves sync unverified |
+| Timed word | Compare the first frame of the emphasis change with that specific word’s vocal onset. Identify the occurrence if the word repeats | Absolute offset ≤ 300 ms and inside its line. Full-line static coloring has no independently timed change |
+| Action or edit accent | Match the visible contact to a confirmed transient. Record a deliberate edit accent separately | A physical contact must land on the nearest frame, with ties going later. For other accents state a project limit or an approved exception |
+
+Listen around each uncertain entrance. An automatic transcription or a nearby peak is a candidate until checked against the performance. If a line has no independent word time, keep its static emphasis legible in the preview and leave the word check unverified. Never copy a line’s onset into a missing word field.
+
+### One line across a cut
+
+Measure safe negative space across **all** intersecting shots. Use the longest overlap as a starting layout, then check faces, the motif, moving masks and UI in the other shots. Key the line’s anchor, alignment, wrap and scale to the cue ID. Keep the highlighted glyphs in the same layout box. A font-weight change should not move the rest of the line. If an anchor is unsafe, first try a safe placement for the whole cue. Otherwise document a motivated move or split and inspect both sides of the cut at speed.
+
 ## 3. Worked placement — LIFT
 
 This illustrative schedule uses the flower action in `references/character-frame-template.md`. The 14-second film has 336 frames at 24 fps. The first row groups earlier shots for brevity. All times are planning values.
@@ -55,6 +72,8 @@ This illustrative schedule uses the flower action in `references/character-frame
 | Wipe | 285 / 287 / 290 | S02 45 / 47, S03 2 | — | Last visible grip / maximum coverage / first clear grip |
 
 Test G = 253, 254, 255 in order, then seek backward to 253. The flower returns to its source on the earlier frame. A renderer that mutates a counter during playback may fail this check.
+
+For L1 on [274,300), the line keeps its upper-left anchor through frames 287 and 288. A separately timed word may start at 292. The synthetic `references/qc-example.json` uses test values to exercise these comparisons. They are not observations from a recording.
 
 ## 4. Reusable frame lookup
 
@@ -181,3 +200,22 @@ Read the global clock at composition level. Inside a nested Sequence, the local 
 ## 6. Verification and revisions
 
 Check the primary track, every shot’s first and last frame, event ±1 within the film, all loop seams, transition coverage and the final audio tail. Scrub in both directions, then play at delivery speed. Include a matched frame strip and motion with audio for timing claims. Log failed checks by shot, action, global frame and expected state. If a boundary changes, recompute dependent local offsets, held poses, overlays and following cuts from their absolute targets. Recheck affected neighbors and return evidence for changed shots only. Keep uninspected tracks pending.
+
+## 7. Economy and revision planning
+
+Set the review policy and any spending or time limit before work. For a costly scene, use a short animatic or a reduced-resolution proxy covering preparation, payoff and both sides of the cut. Preserve the delivery clock, motion phases, aspect ratio and audio offset. Test a native-grid crop for contact or thin type. Proxy approval covers only what was visible. Inspect final lighting, edge detail and text again at delivery size.
+
+| Change | Reuse when valid | Rebuild and inspect |
+|---|---|---|
+| Word timing, wrap or position | Clean picture and unchanged sound | Text on the union of old and new cue spans, including crossed cuts. Check for a one-frame jump or stale word |
+| Grip, limb or prop | Unaffected scene layers | All uses of the changed cel or rig, affected masks, reflections, shadows, neighboring contacts and transition handles |
+| Shared light, palette or camera | Independent layers only | Every consumer of that setting, including boundaries and effects that sample earlier frames |
+| Shot length or mix revision | Frames whose inputs and global timing still agree | Recompute downstream positions and cue offsets. Rebuild affected tracks and validate the complete tail |
+
+Record a cache key per layer using its source revision, global frame range, camera, grid, rate, relevant effect settings, seed and dependencies. Keep an unlettered picture where practical. Reuse a layer only if those inputs still match. If a change affects history-dependent effects, extend the range to a clean restart or rebuild that pass. When layer separation is unavailable, choose the smallest safe rebuild the renderer supports.
+
+| Revision / cause | Old and new ranges | Dependencies and neighbors | Reused / rebuilt | Evidence and remaining budget |
+|---|---|---|---|---|
+| [ID] | [GLOBAL RANGES] | [LAYERS, OTHER USES, HANDLES] | [DECISION] | [OBSERVED COST OR UNKNOWN, RETEST] |
+
+Moving L1 from [274,300) to [276,302) changes the overlay on [274,302). Include both sides of 288 in the check. If the background and lighting do not use the cue, reuse those layers. Reassemble the master and sweep the export. Verify frame count, audio alignment and tail even when only the lettering changed. Report measured usage when available. Do not promise a percentage saving.

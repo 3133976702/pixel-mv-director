@@ -8,6 +8,9 @@ Complete and approve this document before shot-by-shot production. Use seconds f
 |---|---|
 | Working title | [WORKING TITLE] |
 | Mode / approval status | [PLANNING, REVIEW, OR PRODUCTION] / [STATUS] |
+| Review policy / actual reviewer | [INTERACTIVE OR AUTONOMOUS WITH DELEGATION] / [USER OR SELF-REVIEW] |
+| Economy / budget | [ON OR OFF] / [CAP OR UNKNOWN] / [SMALLEST USEFUL PREVIEW] |
+| Cut / V1–V4 / revisions | [DECISIONS, EVIDENCE, BLOCKERS AND NEXT ACTION AT EACH CHECKPOINT] |
 | Audio version / duration | [AUDIO VERSION] / [DURATION] |
 | Rights / missing evidence | [AUTHORIZED USE, UNVERIFIED ITEMS, AND BLOCKERS] |
 | Lyrics and line timings | [LYRIC TIMING SOURCE] |
@@ -35,6 +38,19 @@ Complete and approve this document before shot-by-shot production. Use seconds f
 - **Shot B:** [SHOT], [NEW ANGLE OR MATCHED FRAMING FOR COMPARISON].
   - Information 2: [NEW INFORMATION NOT AVAILABLE IN SHOT A]
 - Identify the new information even if the camera stays locked.
+
+### Recurring phrases and shot rhythm
+
+Lay the returns side by side. Keep a landmark, image or gesture recognizable. Plan a different piece of information on each return. Use the same composition when repetition is what makes a change legible.
+
+| Section / shots | What stays recognizable | New information | Point of view, scale and duration | Reason to cut or hold |
+|---|---|---|---|---|
+| [FIRST] | [MOTIF OR PLACE] | [QUESTION] | [ESTABLISHING VIEW] | [WHAT THE AUDIENCE NEEDS TIME TO SEE] |
+| [RETURN] | [SHARED CUE] | [CHOICE OR CONSEQUENCE] | [MATCH, POV, DETAIL OR REACTION] | [WHAT MOTIVATES THE CHANGE] |
+
+For example, hold on two hooks with one key missing. Follow a glance to the empty hook on the return. At the payoff, match the original view as a second key settles. Let the last swing finish. A walking cycle, camera push or blink alone may leave the story unchanged.
+
+Review adjacent cards for repeated scale, camera direction, pose and duration. Trace the gaze across a reverse angle. Test whether a wider hold, an insert from the character’s viewpoint or a quiet reaction makes the change clearer. Keep intentional stillness. Avoid mechanical alternation of shot sizes.
 
 ### Absence / presence or matched-risk pair
 
@@ -122,7 +138,12 @@ Complete one card per shot. A table with these same fields is also acceptable. F
 > Camera/framing: [POSITION, ANGLE, MOVEMENT, SCREEN DIRECTION, AND MATCH POINT IF ANY]  
 > Layers/occlusion: [FOREGROUND, CHARACTER/PROP PLANE, BACKGROUND, AND WHAT PASSES IN FRONT OF WHAT]  
 > Motif/prop: [IDENTITY, SOURCE, HAND, STATE, DESTINATION, OR N/A]  
-> Continuity lock: [CHARACTER SIDE, FOOT/PROP CONTACT, LANDMARK, COLOR, AND WHAT CANNOT CHANGE]
+> Continuity lock: [CHARACTER SIDE, FOOT/PROP CONTACT, LANDMARK, COLOR, AND WHAT CANNOT CHANGE]  
+> Performance and view: [INTENTION, LEAD, WEIGHT TRANSFER, EXIT POSE] / [VIEW ID, EXPECTED PEOPLE AND PROP IDS]  
+> Mask boundaries: [BACK-TO-FRONT ORDER] / [WHERE LIGHT, WEATHER OR PARTICLES MUST STOP]  
+> Lyric span: [CUE ID, GLOBAL ANCHOR, SAFE AREA ACROSS CUT, TIMED WORD OR STATIC STYLE]
+
+For a split view, count distinct actors and props per panel. Give reflections and intentional duplicates separate instance IDs. For an interior, draw exterior weather behind the frame of the window and clip it to the visible opening. Check the matte during camera moves and wipes. Record the expected state separately from actual observations at entry, contact and exit.
 
 ### Character and timing attachments
 
@@ -138,7 +159,7 @@ For a timed or animated shot, link the relevant rows below to its existing shot 
 
 ### Cue log
 
-Use one row per line entrance, highlighted word, or contact cue. For planning, keep the intended time separate from the verified sound time. Number frames from zero. A positive offset means the image is late.
+Use one row per line entrance, highlighted word, or contact cue. For planning, keep the intended time separate from the verified sound time. Number frames from zero. A positive offset means the image is late. Record export offsets separately. Link timed words to their parent line. Mark static styling as unverified for word timing. See the four checks in `references/timeline-template.md`.
 
 | Shot / cue | Planned time (ms) | Verified audio (ms) | Frame / visual time (ms) | Visual minus audio (ms) | Evidence / status |
 |---|---:|---:|---|---:|---|
@@ -156,6 +177,7 @@ Use one row per line entrance, highlighted word, or contact cue. For planning, k
 8. **Lyric collage follows the performance.** Compare each line entrance and highlighted word to its own vocal cue. Keep absolute error within 0.3 seconds. Record any approved creative offset as an exception, separate from passes.
 9. **Preserve identity through lighting and reverse angles.** Do not recolor a character into a different identity or flip accessories and vehicle markings for convenience.
 10. **Check physical contact.** Feet, seats, wheels, held props, and picked-up objects need visible support. A picked-up object must disappear from its original location.
+11. **Watch the story turn muted.** Hide lyrics and explanatory UI when practical. Record the action and consequence you can see. Restore the intended layers and audio, check the same passage at speed and note any lost clarity.
 
 ## 5. Four validation groups
 
@@ -174,6 +196,14 @@ Approve these four groups before full production. For each group, specify the ex
   Check for flipped accessories or markings, or use another identity marker. Verify stable identity colors and confirm that the last action and any sound response finish before the audio tail ends.
 
 For a frame-level check, record the global frame, shot-local frame, action ID and cel for each observation. Include the neighboring frames around a handoff or transition, plus the loop seam when relevant. Route these observations to the existing V1–V4 groups.
+
+For V3 also play from preparation through recovery and release or the next cut. Record the riskiest range and evidence for grip depth, weight and support. For V2 compare expected and observed counts in each view. For V4 check the assembled ending after any cached layers are reused.
+
+| Checkpoint | Reviewer / policy | Evidence actually inspected | Result / defect | Retest or decision |
+|---|---|---|---|---|
+| [CUT, V1, V2, V3, V4 OR REVISION] | [USER OR DELEGATED SELF-REVIEW] | [RANGE, FILE OR PENDING] | [STATUS AND REASON] | [ACTION] |
+
+Use one row for each relevant checkpoint. Respect the review policy in `SKILL.md`. A delegated review must be identified as such.
 
 Approval of a still does not automatically approve its motion. Record revisions as before/after pairs at the same shot time and preview scale.
 

@@ -1,0 +1,41 @@
+{
+  "note": "Synthetic metadata for the flower insert. All measurements are invented test inputs.",
+  "fps": "24/1",
+  "total_frames": 336,
+  "shots": [
+    {"id": "earlier", "start": 0, "end": 240},
+    {"id": "S02", "start": 240, "end": 288},
+    {"id": "S03", "start": 288, "end": 336}
+  ],
+  "cues": [
+    {"id": "L1", "start": 274, "end": 300, "vocal_ms": 11400,
+     "highlight": {"mode": "timed", "frame": 292, "vocal_ms": 12120}}
+  ],
+  "hits": [
+    {"id": "LIFT_OFF", "kind": "contact", "frame": 254, "audio_ms": 10580},
+    {"id": "REVEAL", "kind": "accent", "frame": 290, "audio_ms": 12080, "limit_ms": 50}
+  ],
+  "mux": [
+    {"id": "head", "offset_ms": 0, "limit_ms": 20},
+    {"id": "tail", "offset_ms": -2, "limit_ms": 20}
+  ],
+  "samples": [
+    {"id": "S02-before", "frame": 253, "view": "main",
+     "expect": {"actors": ["A"], "props": ["flower"], "owner.flower": "ledge"},
+     "seen":   {"actors": ["A"], "props": ["flower"], "owner.flower": "ledge"}},
+    {"id": "S02-lift", "frame": 254,
+     "expect": {"actors": ["A"], "props": ["flower"], "owner.flower": "A.right", "layers": ["farFinger", "stem", "thumb"]},
+     "seen":   {"actors": ["A"], "props": ["flower"], "owner.flower": "A.right", "layers": ["farFinger", "stem", "thumb"]}},
+    {"id": "S02-carry", "frame": 255,
+     "expect": {"owner.flower": "A.right"}, "seen": {"owner.flower": "A.right"}},
+    {"id": "S02-exit", "frame": 287,
+     "expect": {"anchor.L1": "upper-left"}, "seen": {"anchor.L1": "upper-left"}},
+    {"id": "S03-entry", "frame": 288,
+     "expect": {"anchor.L1": "upper-left", "owner.flower": "A.right"},
+     "seen": {"anchor.L1": "upper-left", "owner.flower": "A.right"}}
+  ],
+  "tracks": [
+    {"id": "S02-grip-relative-to-stem", "start": 254, "xy": [[0,0],[0,0],[0,0],[0,0]], "max_drift": 0},
+    {"id": "S02-wrist", "start": 252, "xy": [[12,32],[12,32],[12,31],[12,31],[13,30]], "max_step": 2, "max_hold": 2}
+  ]
+}

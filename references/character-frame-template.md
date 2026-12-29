@@ -14,6 +14,9 @@ Use this sheet for one character, view and action at a time. A **cel** is one di
 | Action ID and placement | [ACTION] / [SHOT-LOCAL START] / [DURATION IN OUTPUT FRAMES] / [FPS] |
 | Playback and exit | [ONE-SHOT, CYCLE OR PING-PONG] / [FINAL HOLD, NEXT ACTION OR CUT] |
 | Movement | [WORLD PATH AND CAMERA PATH] / [FOOT, SEAT OR HAND CONTACT INTERVALS] |
+| Acting intention | [WHAT THE CHARACTER NOTICES] → [DECISION] → [VISIBLE CONSEQUENCE] |
+| Motion order | [LEADING LANDMARK AND FRAME] / [LOAD-BEARING POSE] / [LAST PART TO SETTLE] |
+| View / mask / count | [VIEW ID] / [WHICH EDGE CAN COVER THE HAND] / [EXPECTED ACTOR AND PROP IDS] |
 | Prop and layers | [SOURCE → GRIP → DESTINATION] / [BACK-TO-FRONT ORDER AND WHEN IT CHANGES] |
 | Evidence | [MASTER, CEL STRIP, MOTION PREVIEW OR PENDING] / [V1–V4 AS APPLICABLE] |
 
@@ -30,6 +33,8 @@ Create one action for [SHOT / CHARACTER / ACTION] from approved master [ID].
 Keep [IDENTITY MARKERS], [FACING], [VIEW], [BODY SCALE] and [LIGHT] fixed.
 Use [CELL SIZE] with root [X,Y], ground [Y] and clearance [L,T,R,B].
 Show [ENTRY] → [PREPARATION] → [CONTACT] → [TRANSFER] → [EXIT].
+Let [GAZE, TORSO OR HAND] lead because [MOTIVE]. Delay [FOLLOW-THROUGH].
+Keep [GRIP] registered through [RANGE]. Show [DESTINATION SUPPORT] before release.
 The planted [SUPPORT] stays at [WORLD POINT] during [RANGE].
 At [EVENT], [PROP] moves from [SOURCE] to [RECEIVER] with [LAYER ORDER].
 Allow [LOCAL MOVEMENT]. Preserve [ASYMMETRIC DETAILS] in every pose.
@@ -38,6 +43,20 @@ Keep camera motion, text, shadows on the ground and effects on separate layers.
 ```
 
 For a clip, inspect the actual return for camera drift, cropped limbs and identity changes. Extract the useful poses and retime them to the approved exposure sheet. A clip’s nominal frame rate does not determine the delivery cadence. For a keyed background, choose a color absent from the character and inspect the matte around hair and fingers.
+
+### Give the movement a reason
+
+Pick a single intention that someone could read with the captions hidden. Block it in silhouette at the final screen size. Test the extremes before spending time on in-betweens. A quick catch may lead with the hand. A hesitant reach may lead with the eyes, then a weight shift and a delayed hand. Use the order that fits the character. Avoid starting every joint on the same frame by default.
+
+| Phase | Visible decision | What to inspect at speed |
+|---|---|---|
+| Notice and prepare | Gaze finds the target or shoulders brace for contact | The reach fits without stretching the arm or losing foot or seat support |
+| Approach | The elbow opens and the wrist turns to match the grip | The palm arrives on the correct side. The hand clears the sleeve, face and foreground |
+| Touch and take weight | The open hand makes contact before the fingers bear the load | The object stays supported until the load changes hands or leaves the surface |
+| Carry and settle | The elbow draws in. A loose edge, ribbon or bloom trails the wrist | The contact point stays fixed. Only the free end lags. Weight settles into the supporting foot or seat |
+| Release or exit | The destination takes the load before the fingers open, or the exit pose carries into the next shot | No floating frame, second copy or unexplained reset after a cut |
+
+These phases describe one action. Omit phases that happen offscreen and specify their resulting state. A long hold can communicate reluctance. Verify that shortening it changes the reading before adding another gesture.
 
 ## 2. Exposure sheet
 
@@ -66,6 +85,10 @@ This uses six drawings over 18 output frames. LIFT_OFF is shot-local 14 and glob
 
 For a handoff, keep one prop and two contact points during the shared grip. Transfer control to the receiver only when the receiving fingers close. Release the giver’s fingers afterward. For a set-down, make the destination support the prop before opening the hand.
 
+**Two readings of the same lift.** For a tentative pickup, use the preceding six local frames for a glance toward the stem and let the wrist hover through F0. For a decisive pickup, give the preceding shot the glance and use F0 to commit the shoulder toward the ledge. Both versions keep the stem on the ledge through global 253, transfer at 254 and settle through F5. The change is visible before the hit. Do not shift the measured hit to buy anticipation.
+
+**Repair a stiff grip.** If the whole flower follows the hand before F3, isolate its layer and leave its origin on the ledge through F2. If the stem appears to pierce the thumb during F4, compare the grip coordinates and the far-finger → stem → thumb order. Fix the depth mask when coordinates agree. Re-register the palm and stem when they drift. Let the bloom bend around the held stem without sliding through the fingers. Check the entire pickup in motion and inspect the next shot’s entry pose.
+
 ## 3. Action choices
 
 | Action | Useful phase order | Playback and check |
@@ -85,6 +108,8 @@ NEAR and FAR describe camera depth. Accessory sides remain anatomical. For trave
 3. Preserve the master palette, outline width and transparent edges. Inspect against light and dark fields. Use hard alpha for a strict pixel style and nearest-neighbor integer enlargement on the verified grid. Widen the shared cell if the action needs room. Redraw a clipped limb if the source lost it.
 4. If producing assets, provide registered transparent frames or a mapped atlas, the master ID, cell dimensions, root, exposure order, events and source mapping. Keep body, prop and effects separable. For plans, identify required assets without claiming files exist.
 5. Review a 1× strip and adjacent-frame overlays with ground and grip marks. Play in place, then over the actual camera path. Inspect first, peak, contact ±1, recovery and seam. Check for accessory flips, noisy edges, changing scale, duplicated props, sliding feet and skipped support. Repair a faulty registration or hold before redrawing an otherwise good cel.
+
+For a motion review, record the full action interval at playback speed, the contact strip and the next support or exit pose. If a track is available, sample planted feet in world space and a rotating grip in the prop’s local coordinates. A static contact strip alone cannot establish a natural trajectory. Record a suspected slide separately from a confirmed depth error. Use the optional track format in `references/quality-checks.md`.
 
 | Shot / action / revision | Frame range | Observed issue | Pose, registration, timing or compositing fix | Evidence / retest status |
 |---|---|---|---|---|

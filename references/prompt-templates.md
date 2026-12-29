@@ -26,6 +26,10 @@ TASK PACKAGE
 - If character motion is needed, available master, source frames and action constraints: [MASTER_AND_ACTIONS]
 - For a timed edit, exact frame rate, audio offset and locked events: [FRAME_CLOCK_AND_CUES]
 - Required delivery items: [DELIVERY_REQUIREMENTS]
+- Review policy and delegated decisions: [INTERACTIVE BY DEFAULT OR AUTONOMOUS IF DELEGATED]
+- Economy option and limits: [ON OR OFF, AVAILABLE BUDGET, TIME OR UNKNOWN]
+
+Interactive means I review the written cut, V1–V4 as a set, and changed shots before a full re-render. In Autonomous mode I delegate routine creative review within the agreed scope. Record what you inspected, the decision and who made it. Continue after each successful self-review unless I retained that checkpoint. Never infer rights, new spending or permission to publish or send files. Economy can accompany either policy. Use short previews at delivery speed, preserve the final specifications and run all four tests.
 
 If an input is missing, distinguish a blocking question from a non-blocking assumption. Do not replace the supplied music or fetch unapproved assets.
 
@@ -45,7 +49,7 @@ Complete references/storyboard-template.md before full production. Lock:
 - Color-temperature sections and character identity colors.
 - The complete shot table and shot cards: lyric/sound cue, story purpose, shot size, camera/framing, one action or hold, layers/occlusion, motif/prop state, lyric placement and highlighted word, UI, sound hit, exit transition, and continuity lock.
 
-Use one shot per lyric line as the starting structure. Redesign repeated sections rather than copying earlier shots.
+Use one shot per lyric line as the starting structure. Redesign repeated sections rather than copying earlier shots. For each return, identify the recognizable cue, the new information and the reason to cut or hold. Keep deliberate matches. Review adjacent shots for accidental repetition.
 
 2A — Lock UI budgets before approval
 Hard quotas per video, with no overrides:
@@ -81,14 +85,14 @@ Keep sprites, typography, and camera movement coherent with the chosen pixel gri
 2E — Lock sync and validation pass conditions
 Place lyric entrances against supplied or measured timings. Keep line entrances and highlighted words within 0.3 seconds of their own vocal cues. Log approved creative offsets separately from passes. Use the storyboard cue log to separate planned and verified timings. For sound hits, record the nearest frame and signed error (visual time minus audio time). Mark exact hit times as pending waveform analysis if the audio is not available. Define each validation group’s expected result and failure condition before rendering.
 
-For animated shots, attach references/character-frame-template.md. Link the approved master or mark it pending. Record the view, scale, root, support, grip layers, cel order, holds, events and loop or exit state. Use one representative action for the relevant validation group.
+For animated shots, attach references/character-frame-template.md. Link the approved master or mark it pending. Record the view, scale, root, support, grip layers, cel order, holds, events and loop or exit state. Use one representative action for the relevant validation group. Identify the character’s intention and leading movement. Track support through release or the next cut. Record expected actors, props and mask boundaries per view.
 
-Build one frame schedule with references/timeline-template.md. Number frames from zero, exclude the end of each interval and preserve the audio tail. Record primary shot ranges, global overlay spans, shot-local action starts and event frames. Reconcile each exposure with its intended duration. Use the approved transitions and let a continuing lyric span the cut on one track. Remotion is optional.
+Build one frame schedule with references/timeline-template.md. Number frames from zero, exclude the end of each interval and preserve the audio tail. Record primary shot ranges, global overlay spans, shot-local action starts and event frames. Reconcile each exposure with its intended duration. Use the approved transitions and let a continuing lyric span the cut on one track. Remotion is optional. Lock a safe anchor and wrap per cue across cuts. Track export alignment, line onset, timed word and action accents separately. Static color leaves word timing unverified. If timing data is available, check coverage before rendering. Use the optional review manifest in references/quality-checks.md for expected states and record independent observations after rendering.
 
-Return the director’s cut and stop for approval before rendering the four validation groups.
+Record the cut and apply the selected review policy before rendering the four validation groups.
 
 PHASE 3 — VALIDATE FOUR HIGH-RISK DECISIONS
-After the director’s cut is approved, render:
+Once the cut clears the chosen review checkpoint, render these groups.
 - V1: motif before and after the change, with matched camera framing and scale. Explain any deliberate differences and name the controls. Withdraw UI at the payoff.
 - V2: absence/presence pair from a matched camera when the story uses one; otherwise the approved matched continuity/contact test.
 - V3: inspect contact or transfer frame by frame against the measured sound hit. Check the grip, finger overlap, travel, and source removal for a pickup. If the story has no pickup, use the approved equivalent prop-interaction risk.
@@ -96,10 +100,12 @@ After the director’s cut is approved, render:
 
 Provide matched stills and motion previews for contact and transitions. Include audio for timing checks. Check faces, contacts, accessories, paired objects, pickups, markings, pixel grid, UI causality, and continuity. Revise these shots before full production.
 
-For contact, request the hit frame and both neighbors within the film. Compare a registered cel strip with the composited motion at delivery speed. Check the loop seam and the first frame after a cut when applicable.
+For contact, request the hit frame and both neighbors within the film. Compare a registered cel strip with the composited motion at delivery speed. Check the loop seam and the first frame after a cut when applicable. Play the whole approach, contact, supported travel and release or handoff. Record results and apply the review policy to V1–V4 before continuing.
 
 PHASE 4 — RENDER A REVIEW PASS AND SELF-REVIEW
-After the director’s cut and all four validation groups are approved, render the review pass. Extract frames around each cue and build contact sheets. Compare each shot with its shot card, inspect the sequence at normal speed, and check critical contacts and transitions frame by frame. Record defects by shot ID and timecode. Do not call a pass reviewable until the evidence is available and inspected.
+After the cut and all four validation groups clear the chosen review checkpoints, render the review pass. Extract frames around each cue and build contact sheets. Compare each shot with its shot card, inspect the sequence at normal speed, and check critical contacts and transitions frame by frame. Record defects by shot ID and timecode. Do not call a pass reviewable until the evidence is available and inspected.
+
+Watch the story turn once with sound off and explanatory layers hidden if possible. Describe the visible choice and consequence. Restore the layers and sound. Check each panel for repeated actors, leaking effects and text jumps. Use references/quality-checks.md for optional local checks or their manual equivalents. Do not infer visual quality or a listening pass from metadata.
 
 PHASE 5 — REVISE IN BATCHES
 For each review round:
@@ -109,7 +115,7 @@ For each review round:
 - Return before/after previews at matching timecodes and scale for changed shots only.
 - Check every use of a changed cel, recalculate affected local times and review both sides of changed boundaries.
 - Include a concise change log and any unresolved defect.
-- Do not commission a full re-render until the changed shots are approved.
+- Apply the chosen approval policy before a full re-render. Invalidate affected ranges, shared assets and transition handles. Reuse clean layers where possible. Review the assembled export in full.
 
 PHASE 6 — FINAL QC AND DELIVERY
 Listen through the entire final mix for clipping, doubled voices, harsh effects, and a truncated tail. If playback is unavailable, report audio QC as pending. Sweep the full film for props covering faces, floating contacts, accessory drift or flipping, pickups that do not vanish from their source, earbuds not seated on ears, duplicate props, UI without a cause, lyric sync drift, and unintended palette changes.
@@ -119,6 +125,7 @@ Deliver:
 - Editable source or project files, if agreed and supported by the chosen route.
 - Asset-origin/rights notes for supplied or generated assets, where applicable.
 - Final director’s cut and an honest sound/lyric timing record, with unmeasured events marked.
+- Separate findings for export alignment, line timing, word timing and action hits. Distinguish measurements, exceptions and unverified items.
 - Four validation-group results and any approval evidence that exists.
 - Changed-shot before/after previews and revision log.
 - Cover or poster artwork only if requested, in the agreed ratios.
@@ -196,8 +203,9 @@ Review it against these acceptance criteria:
 - Identity colors, accessory sides, paired objects, and markings do not drift.
 - Each shot has one clear action or deliberate hold and a planned exit.
 - Repeated sections are redesigned.
+- A muted review, where possible, makes the decision and its consequence legible. Explain deliberate matches. Compare view-specific counts, weather masks, grip depth, body support and recovery.
 - Each UI event follows a visible cause, fits its approved budget, and leaves faces and the motif readable.
-- Lyrics are readable. Line entrances and highlighted words are within 0.3 seconds of their own vocal cues. List approved offsets separately from passes.
+- Lyrics are readable. Line entrances and highlighted words are within 0.3 seconds of their own vocal cues. List approved offsets separately from passes. Check anchor and wrap across cuts. Separate export alignment, line, word and action results. Static emphasis alone leaves word timing unverified.
 - Sound hits have been checked by ear and against the waveform. Record confirmed times and visual offsets in milliseconds. Mark missing evidence.
 - Lighting sections preserve identity colors.
 - Contacts are grounded; nothing floats unintentionally.
@@ -221,6 +229,8 @@ If no defects are visible, state what you checked and what remains unverified. D
 ```text
 Revise the existing pixel-art lyric video in one batched pass.
 
+Use [INTERACTIVE OR EXPLICITLY DELEGATED AUTONOMOUS REVIEW] with [ECONOMY ON OR OFF, BUDGET]. Keep any user-reserved checkpoints. For delegated review, inspect and record changed shots yourself before any authorized full rebuild.
+
 APPROVED MATERIAL THAT MUST NOT BE REDESIGNED
 - Director’s cut: [APPROVED_DIRECTORS_CUT]
 - Character and prop locks: [IDENTITY_AND_CONTINUITY_LOCKS]
@@ -241,6 +251,7 @@ Treat this list as seed examples, not a complete scope statement. Sweep the whol
 - Picked-up objects that do not vanish from their original location.
 - Earbuds or similar accessories not seated on the ears.
 - Duplicate props, paired-object mismatches, and changing vehicle markings.
+- Duplicate actors per view, weather or particles crossing masks, and brief changes in a continuing lyric’s position or wrap.
 - UI appearing without its approved visible trigger.
 - A repeated lead leg, sliding support, changing root, duplicated loop endpoint or a held cel that skips a required contact.
 - Gaps or overlaps in the primary shot track, a local offset applied twice, or two owners for a cross-cut line or prop.
@@ -252,7 +263,7 @@ RULES
 3. Keep corrections as small as possible. Do not introduce a new scene, character, UI category, or rendering dependency. Respect all UI caps and approved message budgets.
 4. Keep each line entrance and highlighted word within 0.3 seconds of its vocal cue. Record approved exceptions separately and preserve measured sound hits.
 5. Do not silently close a defect. If it cannot be fixed, list the shot, cause, and options.
-6. Do not render the full film again before these revisions are approved.
+6. Apply the selected review policy before a full rebuild. Reuse unaffected layers and inspect every dependent range. If delivering a revised master, recheck the entire assembly including audio and tail.
 
 For motion fixes use references/character-frame-template.md to identify the affected cel and every occurrence. For timing fixes use references/timeline-template.md to update absolute and local frames, check neighbors and preserve measured audio cues. Include these changes in the existing log. Recheck direct seeks to the frames immediately before, at and after a corrected contact.
 
@@ -262,5 +273,5 @@ RETURN ONLY
 3. Corresponding editable changed-shot material, if included in the task.
 4. A concise sweep-coverage note and unresolved-defect list.
 
-Do not return before/after images of unchanged shots. Do not start a full-film re-render until I approve the changed shots.
+Return comparison images only for changed shots. In Interactive mode wait for my approval before re-rendering the full film. In delegated mode record the evidence for the decision and any remaining limits.
 ```

@@ -141,6 +141,14 @@ The insert holds the prepared grip on [576,624). PUNCH begins at local 48. Its c
 - V3 evidence to request includes frames 635, 636 and 637. Reject early holes, a moving grip or a duplicated tool. The film still has 768 frames if the three-frame contact hold changes. Rebalance the surrounding exposures within the approved cut.
 - V4 evidence includes 671, 672 and the final hold through 767. Verify the transition preserves the punched state, watch side and audio tail.
 
+### Review the performance and the edit
+
+Compare Shots 3 and 8 with the sound muted and the text hidden. A viewer should be able to identify the formerly empty seat, the conductor taking it and the punched ticket. If the lap is hidden, adjust the elbow and sightline before adding an explanatory insert. Keep the matched framing so the change reads.
+
+For Shot 7, compare 635–637 for the hole state. Play 624–647 to judge the squeeze, recoil and recovery. The final hand position alone cannot show whether the punch moved under load. If the thumb hides a hole only during recoil, repair P4 and inspect the transition into P5. Reuse the carriage layer if its inputs are unchanged.
+
+The contact at 636 and word at 639 have separate illustrative targets. Neither calculation verifies a line onset or the audio alignment of a completed export. Under delegated review, keep all four groups planned here until those previews exist.
+
 ### Four validation groups
 
 All four are **planned**. The calculations above do not establish a pass.

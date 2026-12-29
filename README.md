@@ -1,4 +1,4 @@
-# pixel-mv-director
+# pixel-mv-director · v1.2
 
 ## English
 
@@ -21,12 +21,14 @@ This edition is designed for use across projects.
 - `references/character-frame-template.md` — Character master, individual drawings, holds, grip and gait checks, with a flower pickup example.
 - `references/timeline-template.md` — Master shot schedule, event placement, JavaScript frame lookup and optional Remotion JSX.
 - `references/example-case.md` — Fictional night-train example with an eight-shot plan, sample shot cards, and a timing calculation.
+- `references/quality-checks.md` and `references/qc-example.json` — Optional local checks, a synthetic test and a manual alternative.
+- `scripts/` — Timeline, continuity, motion and sync comparisons, a combined runner and a frame-sheet tool.
 - `LISTING.md` — Marketplace scope, requirements, FAQ, and pricing copy.
 - `README.md` — This bilingual overview.
 
 ### Quick start
 
-If your agent supports local skills, place the `pixel-mv-director` folder in its documented skill directory. Keep `SKILL.md` and `references/` together. Otherwise, provide `SKILL.md` and the relevant templates as text. All paths below are relative to the folder containing `SKILL.md`.
+If your agent supports local skills, place the `pixel-mv-director` folder in its documented skill directory. Keep `SKILL.md`, `references/` and `scripts/` together. Otherwise, provide `SKILL.md` and the relevant templates as text. All paths below are relative to the folder containing `SKILL.md`.
 
 For a shot list, open `references/storyboard-template.md`. For a brief, choose A (production), B (planning or review), or C (batch revisions) in `references/prompt-templates.md`. The example is optional.
 
@@ -38,6 +40,16 @@ Start a provisional plan with a concept, duration, lyrics if available, and outp
 4. **Render and self-review:** After validation, render a review pass, extract frames, inspect motion, and log observed defects by shot and timecode.
 5. **Revise in batches:** Fix shared defect classes together while preserving approved story and timing; provide matched before/after evidence for changed shots.
 6. **Complete QC and deliver:** Sweep the full film. Provide the requested, supported deliverables and note unresolved issues, attribution, and any unavailable items.
+
+### Choose the review policy
+
+Use **Interactive** to approve each checkpoint. With **Autonomous** you can explicitly delegate routine creative review. The agent records evidence for the cut, V1–V4 and revisions. Add **Economy** to either for small motion previews and selective rebuilds. Specify any budget limit. None of these settings grants permission to spend, publish or send files.
+
+> Direct this pixel MV through delivery. I delegate creative review of the cut, validation groups and revision batches. Use Economy, preserve the approved master format, and report unresolved checks. Keep the work local.
+
+### Optional checks
+
+From the skill folder, run `python scripts/check_all.py references/qc-example.json` with Python 3.9+ to try the synthetic flower example. The four metadata checks use the standard library. Only PNG sheet extraction needs Pillow and FFmpeg 5.1+. For a manual review or instructions on supplying independent observations, open `references/quality-checks.md`. Report export, line, timed word and action sync separately. No script judges acting or replaces watching and listening.
 
 ### Character motion and timing
 
@@ -70,12 +82,14 @@ You are responsible for rights to audio, lyrics, fonts, references, and producti
 - `references/character-frame-template.md` 提供角色母版、逐帧动作表、握持和步态检查，附拿花示例。
 - `references/timeline-template.md` 提供全片帧表、事件定位、JavaScript 帧查询和可选的 Remotion JSX 接线示例。
 - `references/example-case.md`：虚构夜车案例，演示各决策如何组合。
+- `references/quality-checks.md` 和 `references/qc-example.json` 提供检查说明、模拟数据和手动替代流程。
+- `scripts/` 包含时间轴、连续性、动作、音画同步检查、统一运行入口及抽帧拼图工具。
 - `LISTING.md`：市场页范围、需求、常见问题与定价文案。
 - `README.md`：本双语概览。
 
 ### 快速开始
 
-若智能体支持本地技能，按其安装说明放置 `pixel-mv-director` 文件夹，保持 `SKILL.md` 与 `references/` 同级。也可直接提供技能正文和所需模板。分镜表使用 `references/storyboard-template.md`，完整制作、分镜或审片、批量修改分别选用 `references/prompt-templates.md` 的 A、B、C。示例可按需阅读。
+若智能体支持本地技能，按其安装说明放置 `pixel-mv-director` 文件夹，保持 `SKILL.md`、`references/` 和 `scripts/` 同级。也可直接提供技能正文和所需模板。分镜表使用 `references/storyboard-template.md`，完整制作、分镜或审片、批量修改分别选用 `references/prompt-templates.md` 的 A、B、C。示例可按需阅读。
 
 拟稿可先提供概念、时长、已有歌词和输出规格。审片需提供可检查的素材，制作需补齐已授权的音频、时间信息、素材和渲染路线。按任务需要执行以下步骤。
 
@@ -85,6 +99,16 @@ You are responsible for rights to audio, lyrics, fonts, references, and producti
 4. **渲染并自审：**验证通过后渲染审片版，抽帧、看动作并按镜号和时间记录已观察到的问题。
 5. **批量修改：**合并同类问题，保留已批准的故事和时间；为实际修改的镜头提供同时间、同景框的前后证据。
 6. **终审和交付：**排查全片，只交付本次请求且渲染路线支持的内容，并注明未解决问题、制作归属和无法提供的项目。
+
+### 选择审核方式
+
+默认使用 **Interactive**，由你确认导演稿、四组验证镜和需要整片重渲前的修改。明确授权后可用 **Autonomous**，让智能体按同一标准自审并记录依据。两者都能叠加 **Economy**，先做小范围动态预演，再针对受影响的图层和镜头修改。可写明额度上限。以上选项都不会自动授权付费、发布或外发文件。
+
+> 请全程导演这支像素 MV，导演稿、四组验证镜和常规修订由你自审。启用 Economy，保留约定的成片规格，记录未通过和未验证的项目。只在本地完成。
+
+### 可选检查
+
+在技能目录中用 Python 3.9 或更新版本运行 `python scripts/check_all.py references/qc-example.json`，即可试跑拿花示例。四项数据检查只依赖标准库。抽帧拼图另需 Pillow 和 FFmpeg 5.1 或更新版本。数据格式与手动流程见 `references/quality-checks.md`。分别核验导出音轨、整句入点、关键词高亮和动作卡点。表演和穿模仍需观看动态画面，声音也需要实际监听。
 
 ### 人物逐帧与时间轴
 
@@ -96,4 +120,4 @@ You are responsible for rights to audio, lyrics, fonts, references, and producti
 
 音频、歌词、字体、参考图和制作素材的使用权限由你负责。参考资料仅用于分析技法。如实说明 AI 生成的部分，并遵守适用的标注要求。本包不提供音乐、渲染引擎、素材库或生成额度。
 
-Using this skill to make similar pixel MVs cuts token usage by about 30%.
+Using this skill to make similar pixel MVs cuts token usage by about 30% (based on the author's own tests).
